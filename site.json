@@ -1,0 +1,957 @@
+{
+  "version": "1.0.0",
+  "notes": [
+    [
+      "1.0.0",
+      "2026-12-28",
+      [
+        "First version of the site.",
+        "A page for each of 14 projects, with screenshots and a link to the live project.",
+        "An About section and a way to write to me."
+      ]
+    ]
+  ],
+  "me": {
+    "name": "Ibrahim Fneich",
+    "role": "Senior software engineer",
+    "place": "Lebanon",
+    "email": "fneichibrahim@gmail.com",
+    "github": "https://github.com/IbrahimFneich",
+    "years": "5+",
+    "intro": "Payment systems by day. Websites and apps for shops, firms and my own use the rest of the time.",
+    "about": [
+      "I am a senior software engineer in Lebanon. Since 2021 I have worked at Areeba / Verto, where I am the primary engineer of two payment systems: the card clearing engine and the merchant settlement and payout platform.",
+      "Outside work I design and build websites and apps: a consulting firm's website, designs for a carpet shop and a sign maker, scroll films in Arabic, and small apps I use every day. Most of them work in English and Arabic."
+    ],
+    "job": {
+      "company": "Areeba / Verto",
+      "since": "2021",
+      "line": "Primary engineer of the card clearing engine, across six card schemes, and of the merchant settlement and payout platform.",
+      "systems": [
+        {
+          "name": "Card clearing engine",
+          "text": "Founding engineer and primary owner. It reads the settlement files the card schemes send and writes the files they expect back, across six schemes, with interchange and fees decided by a rules engine."
+        },
+        {
+          "name": "Merchant settlement and payout platform",
+          "text": "Primary engineer since 2021. It turns card transactions into ledger entries, runs end-of-day settlement, reconciles merchant wallets and pays merchants."
+        },
+        {
+          "name": "Around them",
+          "text": "Work across the acquiring service, the platform's shared configuration and newer services on Java 25 and Spring Boot 3.5."
+        }
+      ]
+    },
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "PostgreSQL",
+      "Flyway",
+      "Drools",
+      "jPOS and ISO 8583",
+      "Vaadin",
+      "HTML and CSS",
+      "JavaScript",
+      "Python",
+      "Flutter",
+      "Swift",
+      "Laravel"
+    ]
+  },
+  "projects": [
+    {
+      "slug": "harir-kashan",
+      "title": "Harir Kashan",
+      "kind": "Prototype",
+      "size": "big",
+      "note": "A design made for the shop. It is not the shop's official site.",
+      "one_liner": "A one-page website for a Persian carpet shop in Beirut, in English and Arabic.",
+      "summary": "A single long page that shows the shop's Persian carpets as you scroll. Visitors can open a carpet, filter a catalogue by colour, compare sizes to scale, and send a list of favourites to the shop on WhatsApp.",
+      "highlights": [
+        "19 carpets, each opening in its own view",
+        "A catalogue of 119 stills from the shop's videos, with colour filters",
+        "A size guide with 8 sizes drawn to scale beside a sofa",
+        "A Persian arch opening and a courtyard with a fountain, seen from above",
+        "A full Arabic edition with a mirrored layout"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python"
+      ],
+      "languages": [
+        "English",
+        "Arabic"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/harir-kashan/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "harir-kashan-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Opening screen: a rolled carpet above the shop's name in large gold Arabic letters on dark red",
+          "cap": "The opening screen"
+        },
+        {
+          "file": "harir-kashan-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A courtyard seen from above, with four carpets around a star-shaped pool",
+          "cap": "The courtyard, seen from above"
+        },
+        {
+          "file": "harir-kashan-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "One navy carpet with a hunting scene, opened beside its description",
+          "cap": "One carpet opened"
+        },
+        {
+          "file": "harir-kashan-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The Arabic catalogue: a grid of carpet pictures under a row of colour filters",
+          "cap": "The catalogue in Arabic, with colour filters"
+        },
+        {
+          "file": "harir-kashan-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The opening screen on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "kalyx",
+      "title": "Kalyx",
+      "kind": "Client site",
+      "one_liner": "The website of a business development and executive consulting firm, in English and Arabic.",
+      "summary": "A site that presents the firm, its services and its cases. Visitors can read about eight service areas, filter the cases by area, and fill in a consultation request form. A second build runs on Laravel with an admin panel, where the team edits the cases and reads the requests.",
+      "highlights": [
+        "22 pages in English and the same 22 in Arabic",
+        "8 service area pages and 8 case pages",
+        "A filter for cases by service area",
+        "A Laravel build with an admin panel for cases, clients and requests",
+        "37 automated tests in the Laravel build"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "PHP",
+        "Laravel",
+        "Filament",
+        "MySQL",
+        "Docker"
+      ],
+      "languages": [
+        "English",
+        "Arabic"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/kalyx-website/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "kalyx-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Kalyx home page in English: the line Your partner for success beside a stack of gold and burgundy chevrons",
+          "cap": "The home page in English"
+        },
+        {
+          "file": "kalyx-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The same home page in Arabic, mirrored right to left",
+          "cap": "The same page in Arabic"
+        },
+        {
+          "file": "kalyx-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The services page, with three numbered service levels",
+          "cap": "Services and the three service levels"
+        },
+        {
+          "file": "kalyx-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The home page on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "nolan-life",
+      "title": "Nolan Life",
+      "kind": "Scroll film",
+      "note": "An unofficial tribute.",
+      "one_liner": "A scrolling tribute to Christopher Nolan, with a different effect for every film.",
+      "summary": "A long page that moves through the director's life and films as you scroll. Each film has its own animated scene, and visitors can turn on sound made in the browser.",
+      "highlights": [
+        "13 films, from Following to The Odyssey",
+        "A black hole drawn live for Interstellar",
+        "A city street that folds overhead for Inception",
+        "A sea, air and beach scene for Dunkirk",
+        "Optional sound that changes from section to section"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "WebGL",
+        "Web Audio"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "October 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/nolan-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "nolan-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Opening screen: the name NOLAN in huge yellow letters on black",
+          "cap": "The opening screen"
+        },
+        {
+          "file": "nolan-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A glowing black hole with a ring of light around it",
+          "cap": "Interstellar: the black hole"
+        },
+        {
+          "file": "nolan-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A city street folding up and over the viewer",
+          "cap": "Inception: the folding street"
+        },
+        {
+          "file": "nolan-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Small boats crossing a grey sea under searchlights, with the words The Sea",
+          "cap": "Dunkirk: the crossing"
+        },
+        {
+          "file": "nolan-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The opening screen on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "al-moussawi-signs",
+      "title": "Al-Moussawi Signs & More",
+      "kind": "Prototype",
+      "note": "A design made for the workshop. It is not the workshop's official site.",
+      "one_liner": "A website for a Beirut sign workshop, with a plexi store and two design tools.",
+      "summary": "The site presents the workshop's sign types and finished work. Visitors can design a neon sign, build a plexi piece in 3D, search the store, and send an order list on WhatsApp.",
+      "highlights": [
+        "A store with 313 plexi and neon pieces in 11 categories",
+        "A 3D builder with 10 pieces, from tables to lamps",
+        "Studio, room and night views in the 3D builder",
+        "A neon sign designer on the home page",
+        "A work gallery filtered by sign type"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "three.js"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "October 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/al-moussawi-signs/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "signs-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Home page: the line Signs that make your shop impossible to miss beside a lit shop sign",
+          "cap": "The home page"
+        },
+        {
+          "file": "signs-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The neon designer: the words Hello Beirut glowing on a brick wall, with font and colour controls",
+          "cap": "The neon sign designer"
+        },
+        {
+          "file": "signs-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The 3D builder: a clear plexi box of chocolates lit at night, with size sliders",
+          "cap": "The 3D plexi builder, night view"
+        },
+        {
+          "file": "signs-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The plexi store with category filters and a search box",
+          "cap": "The plexi store"
+        },
+        {
+          "file": "signs-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The home page on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "month-plan",
+      "title": "Month Plan",
+      "kind": "App",
+      "one_liner": "An Arabic daily planner for worship in Rajab, Sha'ban and Ramadan, on the web and as a phone app.",
+      "summary": "A phone-first app, خطة الشهر, that lists the deeds of each day and the night that follows. Users can tick items, count dhikr, read the full texts, and follow prayer cards step by step. One Flutter codebase produces the web version and the Android and iPhone apps.",
+      "highlights": [
+        "Three months: Rajab, Sha'ban and Ramadan",
+        "Prayer cards with optional step-by-step guidance",
+        "Counters and full texts with their source books",
+        "Works without internet after the first visit",
+        "Light and dark modes and three text sizes"
+      ],
+      "stack": [
+        "Flutter",
+        "Dart",
+        "WebAssembly",
+        "Offline support",
+        "Android",
+        "iOS"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the web app",
+          "url": "https://ibrahimfneich.github.io/rajab-plan/"
+        }
+      ],
+      "card": {
+        "file": "plan-card.jpg",
+        "w": 1200,
+        "h": 750,
+        "alt": "Three phone screens of the planner: a day, the month and dark mode"
+      },
+      "shots": [
+        {
+          "file": "plan-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The day view on a wide screen: the date under a night sky, then the list of the day's deeds",
+          "cap": "The day view on a wide screen"
+        },
+        {
+          "file": "plan-1.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The day view on a phone, for the 13th of Rajab",
+          "cap": "A day"
+        },
+        {
+          "file": "plan-2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The month view: a calendar of Rajab with dots under the days",
+          "cap": "The month"
+        },
+        {
+          "file": "plan-3.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The first day of Ramadan in dark mode",
+          "cap": "Dark mode"
+        }
+      ]
+    },
+    {
+      "slug": "soussa-fresh-market",
+      "title": "Soussa Fresh Market",
+      "kind": "Prototype",
+      "note": "A design made for the market, with sample products and prices. It is not the market's official app.",
+      "one_liner": "A phone shopping app for a Lebanese market that sends orders on WhatsApp.",
+      "summary": "A grocery app that installs from the browser and opens without internet after the first visit. Shoppers can search products, choose weights and cuts, fill a basket, and send the order as a WhatsApp message.",
+      "highlights": [
+        "12 sections and 169 sample products",
+        "Seven looks that switch live",
+        "A brass tray of sections that turns when dragged",
+        "Search in English and Arabic",
+        "Past orders kept on the phone for ordering again"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Offline support",
+        "Python"
+      ],
+      "languages": [
+        "English",
+        "Arabic"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://ibrahimfneich.github.io/soussa-app/"
+        }
+      ],
+      "card": {
+        "file": "soussa-card.jpg",
+        "w": 1200,
+        "h": 750,
+        "alt": "Three phone screens of the market app: the tray look, the first look and the tray in Arabic"
+      },
+      "shots": [
+        {
+          "file": "soussa-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Three phone screens side by side, each a different look for the market's home screen",
+          "cap": "The looks, side by side"
+        },
+        {
+          "file": "soussa-1.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The tray look: vegetables above a round brass tray of sections",
+          "cap": "The tray look"
+        },
+        {
+          "file": "soussa-2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The first look: a search box, an offer on tomatoes and a grid of sections",
+          "cap": "The first look"
+        },
+        {
+          "file": "soussa-3.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The tray look in Arabic",
+          "cap": "In Arabic"
+        }
+      ]
+    },
+    {
+      "slug": "month-ledger",
+      "title": "Month Ledger",
+      "kind": "App",
+      "one_liner": "A budget calendar that installs on an iPhone and works offline.",
+      "summary": "A money tracker built around a monthly calendar. Users can add income and spending, set budgets, see charts, track wallets, and share one ledger between two phones.",
+      "highlights": [
+        "Calendar, transactions, charts and budgets views",
+        "Categories with sub-categories and custom logos",
+        "Wallet balances, with transfers between wallets",
+        "One ledger shared by two phones with a code",
+        "Installs on the home screen and opens without internet"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Supabase",
+        "Offline support",
+        "Python"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the app",
+          "url": "https://ibrahimfneich.github.io/month-ledger/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "ledger-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A month calendar with the money spent or earned written on each day",
+          "cap": "The month calendar, with sample entries"
+        },
+        {
+          "file": "ledger-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Charts: a ring of spending by category, the balance, and a bar for each day",
+          "cap": "Charts"
+        },
+        {
+          "file": "ledger-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Budgets: a ring showing how much is left, and a bar for each category",
+          "cap": "Budgets"
+        },
+        {
+          "file": "ledger-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The calendar on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-the-prophet",
+      "title": "Life of the Prophet Muhammad",
+      "kind": "Scroll film",
+      "size": "big",
+      "one_liner": "An Arabic scroll film on the life of the Prophet Muhammad, with an English version.",
+      "summary": "A long illustrated page, سيرة رسول الله, that follows the Prophet's life in order, from Shia sources. Visitors can scroll through animated scenes, play the narration, or switch the text to English.",
+      "highlights": [
+        "35 chapters in date order",
+        "Animated scenes for Hira, the Hijra, Badr and other events",
+        "A play button with narration and Quran recitation",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/mohammad-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "prophet-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a mountain at night with a small light in a cave, beside the title in Arabic calligraphy",
+          "cap": "The cover: Hira by night"
+        },
+        {
+          "file": "prophet-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A tree of white light glowing against a dark sky",
+          "cap": "The night journey"
+        },
+        {
+          "file": "prophet-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Flocks of birds over hills at dusk",
+          "cap": "The Year of the Elephant"
+        },
+        {
+          "file": "prophet-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-ali",
+      "title": "Life of Imam Ali",
+      "kind": "Scroll film",
+      "one_liner": "An Arabic scroll film on the life of Imam Ali, with an English version.",
+      "summary": "A long illustrated page, سيرة أمير المؤمنين, that tells the life of Imam Ali from Shia sources. Visitors can scroll through painted scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "21 chapters, from his birth to his burial",
+        "Animated scenes for Badr, Khaybar, Siffin and other events",
+        "A play button that scrolls and reads the page aloud",
+        "A family tree drawn as a golden tree",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "October 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/ali-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "ali-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: scenes from the story painted inside a golden crescent on a dark sky",
+          "cap": "The cover"
+        },
+        {
+          "file": "ali-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A tree of golden light with names along its branches",
+          "cap": "The family tree"
+        },
+        {
+          "file": "ali-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A fortress gate at night with a light at its foot",
+          "cap": "Khaybar"
+        },
+        {
+          "file": "ali-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "ampline",
+      "title": "Ampline",
+      "kind": "Prototype",
+      "note": "A made-up brand. Prices, ratings, stock and orders are placeholders.",
+      "one_liner": "A sample online tech store that starts from the device you already own.",
+      "summary": "A store for a made-up brand, designed for phones first. Visitors can pick their device to see what fits it, filter and search products, use a cart, and open a demo admin panel.",
+      "highlights": [
+        "58 products in 15 categories, each with its own page",
+        "A device picker that filters the store to what fits",
+        "A cart and checkout that create demo orders",
+        "A demo admin for orders, stock and prices",
+        "Changes in the admin show in the store on the same browser"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "October 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/ampline-ecom-proto/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "ampline-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Store home page: a phone offer above a row of device types to choose from",
+          "cap": "The home page with the device picker"
+        },
+        {
+          "file": "ampline-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A product list filtered to what fits one phone model",
+          "cap": "The store filtered to one phone"
+        },
+        {
+          "file": "ampline-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A product page for a charger, with its power shown as a green gauge",
+          "cap": "A product page"
+        },
+        {
+          "file": "ampline-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The home page on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "kalyx-looks",
+      "title": "Kalyx, design looks",
+      "kind": "Prototype",
+      "size": "big",
+      "one_liner": "Five designs of the same consulting website, gathered on one page.",
+      "summary": "One page gathers five complete designs that share the same text. Visitors can open any look, switch to another look on the same page, and read each one in English or Arabic.",
+      "highlights": [
+        "Five looks: Calyx, Light, Paper, 3D and Pro",
+        "The same 44 pages in every look",
+        "A gold 3D sculpture of the logo's letter y",
+        "Dots that regroup into a new figure for each chapter",
+        "Tabs that keep your page when you change look"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "three.js",
+        "Python"
+      ],
+      "languages": [
+        "English",
+        "Arabic"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/kalyx/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "kalyx-looks-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The 3D look: a gold sculpture of the letter y with a pink bud, on burgundy",
+          "cap": "The 3D look"
+        },
+        {
+          "file": "kalyx-looks-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The Paper look: a large serif headline beside the letter y drawn in gold dots",
+          "cap": "The Paper look"
+        },
+        {
+          "file": "kalyx-looks-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The gallery page, with a preview card for each look",
+          "cap": "The gallery page, written when there were four looks"
+        }
+      ]
+    },
+    {
+      "slug": "harir-kashan-looks",
+      "title": "Harir Kashan, three looks",
+      "kind": "Prototype",
+      "note": "A design made for the shop. It is not the shop's official site.",
+      "one_liner": "A second website for the same carpet shop, with one home page shown in three looks.",
+      "summary": "A separate design for the same Beirut carpet shop. Visitors can switch between three looks from the footer, scroll through carpets that unroll and flip, and browse a list of every carpet with a WhatsApp link.",
+      "highlights": [
+        "Three home page looks: Tiled floor, The showroom, The usual",
+        "488 carpets listed, posted from 2021 to 2026",
+        "A runner that unrolls as you scroll",
+        "A pile of eight carpets that flip one after another",
+        "Silk pieces that change with the light"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/harir-kashan-impeccable/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "harir-looks-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A long runner carpet unrolled across a green tiled floor, beside its price card",
+          "cap": "Tiled floor: the runner unrolled"
+        },
+        {
+          "file": "harir-looks-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A red and blue carpet on top of a pile, with its size and price beside it",
+          "cap": "The showroom: the pile of carpets"
+        },
+        {
+          "file": "harir-looks-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A plain white page with one rolled runner and its price",
+          "cap": "The usual"
+        },
+        {
+          "file": "harir-looks-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The tiled floor look on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "notch-panel",
+      "title": "Notch Panel for Mac",
+      "kind": "Mac app",
+      "one_liner": "A Mac app that turns the screen notch into a small panel of daily tools.",
+      "summary": "The panel widens when the cursor rests on the notch and opens fully on a click. It sorts downloads and screenshots, charts network traffic, lists pull requests to review, and shows morning news.",
+      "highlights": [
+        "Sorts downloads into folders, with undo",
+        "A shelf of the newest screenshots to copy or drag",
+        "Hourly network traffic, split by app",
+        "Short alerts that drop from the notch",
+        "Also works on screens without a notch"
+      ],
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "October 2026"
+    },
+    {
+      "slug": "fnex-explains",
+      "title": "fnex explains",
+      "kind": "Reels",
+      "size": "wide",
+      "one_liner": "An Instagram channel of short narrated videos, each explaining one fact.",
+      "summary": "Vertical videos that take one everyday thing and explain it with drawings, maps and 3D objects. Topics include maps, space, history, money and animals, with sources given in the caption.",
+      "highlights": [
+        "31 reels posted by the end of December 2026",
+        "One fact per reel, with its sources in the caption",
+        "Drawings, maps and 3D objects made for each reel",
+        "One cover style: a short line over a tilted label"
+      ],
+      "stack": [
+        "HTML",
+        "JavaScript",
+        "Video"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Watch on Instagram",
+          "url": "https://www.instagram.com/fnex.explains/"
+        }
+      ],
+      "card": {
+        "file": "reels-card.jpg",
+        "w": 1200,
+        "h": 450,
+        "alt": "Four reel covers in a row: Greenland on a map, an octopus, the Moon over Australia, a pyramid beside Cleopatra"
+      },
+      "shots": [
+        {
+          "file": "reel-1.jpg",
+          "w": 540,
+          "h": 960,
+          "tall": true,
+          "alt": "Reel cover: Greenland is not this big, over a world map",
+          "cap": "Greenland's true size"
+        },
+        {
+          "file": "reel-2.jpg",
+          "w": 540,
+          "h": 960,
+          "tall": true,
+          "alt": "Reel cover: Swimming stops its heart, over a drawing of an octopus with three hearts",
+          "cap": "An octopus has three hearts"
+        },
+        {
+          "file": "reel-3.jpg",
+          "w": 540,
+          "h": 960,
+          "tall": true,
+          "alt": "Reel cover: Australia is wider than the Moon, with the Moon drawn over the map of Australia",
+          "cap": "Australia and the Moon"
+        },
+        {
+          "file": "reel-4.jpg",
+          "w": 540,
+          "h": 960,
+          "tall": true,
+          "alt": "Reel cover: These two are not even close, with the Great Pyramid beside a bust of Cleopatra",
+          "cap": "Cleopatra and the pyramid"
+        },
+        {
+          "file": "reel-5.jpg",
+          "w": 540,
+          "h": 960,
+          "tall": true,
+          "alt": "Reel cover: 7 planets fit in this gap, with the planets drawn between the Earth and the Moon",
+          "cap": "The planets in the gap"
+        }
+      ]
+    }
+  ]
+}
