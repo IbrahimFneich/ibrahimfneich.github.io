@@ -1,6 +1,14 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "notes": [
+    [
+      "2.3.0",
+      "2026-12-28",
+      [
+        "A new project page: Villeneuve Life, a scrolling tribute to the films of Denis Villeneuve.",
+        "The Work page now shows 21 projects."
+      ]
+    ],
     [
       "2.2.0",
       "2026-12-28",
@@ -70,7 +78,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "eleven long story pages, 2026"
+        "where": "twelve long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -317,6 +325,81 @@
         },
         {
           "file": "nolan-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The opening screen on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "villeneuve-life",
+      "title": "Villeneuve Life",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "V",
+        "bg": "#07080a",
+        "fg": "#f08a3c"
+      },
+      "note": "An unofficial tribute.",
+      "one_liner": "A scrolling tribute to Denis Villeneuve, with a drawn scene for each of his twelve films.",
+      "summary": "A long page that walks through the director's life and films as you scroll. Each film has its own scene, drawn by the browser, and visitors can turn on sound made in the browser.",
+      "highlights": [
+        "12 films, from Un 32 août sur terre to Dune: Part Three",
+        "Rings of ink that write themselves for Arrival",
+        "A sandworm that swallows a spice harvester for Dune",
+        "Dusk, night vision and thermal for Sicario",
+        "Optional sound that changes from film to film"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/villeneuve-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "villeneuve-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Opening screen: the name VILLENEUVE in thin letters over a tall dark shape in fog, with one small figure walking towards it",
+          "cap": "The opening screen"
+        },
+        {
+          "file": "villeneuve-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A ring of black ink forming on white mist under seven long limbs",
+          "cap": "Arrival: a sentence written as a ring"
+        },
+        {
+          "file": "villeneuve-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A round mouth ringed with teeth opening in the sand around a tilting machine, with a small aircraft climbing away",
+          "cap": "Dune: the worm takes the harvester"
+        },
+        {
+          "file": "villeneuve-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A file of soldiers in silhouette on a black ridge against an orange and blue dusk sky",
+          "cap": "Sicario: dusk"
+        },
+        {
+          "file": "villeneuve-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
