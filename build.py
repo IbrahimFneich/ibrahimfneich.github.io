@@ -157,7 +157,9 @@ def top(site, title, desc, path, image):
 <meta property="og:image" content="{BASE}/assets/shots/{e(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v={v}">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v={v}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={v}">
 <link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/sky.webp" as="image">
 <link rel="stylesheet" href="/assets/site.css?v={v}">
