@@ -1,6 +1,14 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "notes": [
+    [
+      "2.1.0",
+      "2026-12-28",
+      [
+        "Eight new project pages: the lives of Imams al-Hasan, al-Husayn, Zayn al-Abidin, al-Baqir, al-Sadiq, al-Kazim, al-Rida and al-Jawad.",
+        "The Work page now shows 22 projects."
+      ]
+    ],
     [
       "2.0.0",
       "2026-12-28",
@@ -54,7 +62,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "three long story pages, 2026"
+        "where": "eleven long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -741,6 +749,558 @@
         },
         {
           "file": "ali-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-hasan",
+      "title": "Life of Imam al-Hasan",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Ha",
+        "bg": "#16263a",
+        "fg": "#c9d6dc"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Hasan, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الحسن, that tells the life of Imam al-Hasan from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 18 chapters, from his birth in Medina to his burial in al-Baqi'",
+        "Animated scenes for Sabat, the truce and the dry palm that turned green",
+        "A play button with narration and Quran recitation",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/hassan-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "hasan-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a full moon over flat rooftops and palms at night, a figure in green standing on a roof, beside the title in Arabic calligraphy",
+          "cap": "The cover: Medina under a full moon"
+        },
+        {
+          "file": "hasan-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A palm heavy with dates at dusk, a figure in green seated under it beside a small pool",
+          "cap": "The dry palm that turned green"
+        },
+        {
+          "file": "hasan-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A figure in green on a pulpit, facing a hall full of seated people",
+          "cap": "The sermon after his father's death"
+        },
+        {
+          "file": "hasan-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-husayn",
+      "title": "Life of Imam al-Husayn",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Hu",
+        "bg": "#3a0f14",
+        "fg": "#e7b877"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Husayn, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الحسين, that tells the life of Imam al-Husayn from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 28 chapters, from Medina to Karbala, and on to the fortieth day",
+        "Animated scenes for the road to Karbala, Dhu Husam and the night of the tenth",
+        "A play button with narration and Quran recitation",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/hussein-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "husayn-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: tents lit from inside on a dark plain, a line of camp fires along the horizon and a half moon, beside the title in Arabic calligraphy",
+          "cap": "The cover: the night of the tenth"
+        },
+        {
+          "file": "husayn-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A long line of horsemen in the desert facing a small group beside tents",
+          "cap": "Dhu Husam: water for a thousand horsemen"
+        },
+        {
+          "file": "husayn-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Tents under a red sky, a horse standing alone beside them",
+          "cap": "The afternoon of the tenth"
+        },
+        {
+          "file": "husayn-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-sajjad",
+      "title": "Life of Imam Zayn al-Abidin",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Sj",
+        "bg": "#231a3a",
+        "fg": "#cdb7f0"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam Zayn al-Abidin, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام زين العابدين, that tells the life of Imam Zayn al-Abidin from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 20 chapters, from his birth, through Karbala and Damascus, to his years in Medina",
+        "Animated scenes for the caravan of captives, the Black Stone and the crowd at the Kaaba",
+        "A play button with narration and Quran recitation",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/sajjad-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "sajjad-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a veiled figure standing at night under a purple sky, with a palm and a far mountain, beside the title in Arabic calligraphy",
+          "cap": "The cover: prayer before dawn"
+        },
+        {
+          "file": "sajjad-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A great crowd in white around the Kaaba, with a path opening through it",
+          "cap": "The crowd makes way at the Kaaba"
+        },
+        {
+          "file": "sajjad-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Riders on camels in a line at dusk, one of them marked with a gold disc",
+          "cap": "The caravan of captives"
+        },
+        {
+          "file": "sajjad-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-baqir",
+      "title": "Life of Imam al-Baqir",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Ba",
+        "bg": "#101a3c",
+        "fg": "#f0c46a"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Baqir, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الباقر, that tells the life of Imam al-Baqir from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 19 chapters, from his birth in Medina to his burial beside his father",
+        "Animated scenes for his lineage, the circle in the mosque and the journey to Damascus",
+        "A play button with narration and Quran recitation",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/baqir-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "baqir-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a mosque arcade lit by lamps at night, people seated in a circle in its court, beside the title in Arabic calligraphy",
+          "cap": "The cover: the circle in the mosque"
+        },
+        {
+          "file": "baqir-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Lines of light joining names above a town at dusk and meeting over one lit doorway",
+          "cap": "His lineage, drawn in light"
+        },
+        {
+          "file": "baqir-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A courtyard in daylight with a leaning wall, a woman raising her hand toward it and a small figure nearby",
+          "cap": "The wall that held"
+        },
+        {
+          "file": "baqir-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-sadiq",
+      "title": "Life of Imam al-Sadiq",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Sa",
+        "bg": "#0f2226",
+        "fg": "#8fd6c6"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Sadiq, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الصادق, that tells the life of Imam al-Sadiq from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 22 chapters, from his birth in Medina to his burial in al-Baqi'",
+        "Animated scenes for his four thousand students, the debate in the tent and the fire at his door",
+        "A play button with narration and Quran recitation",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/sadiq-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "sadiq-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a dark hall with rows of lamp-lit arches, beside the title in Arabic calligraphy",
+          "cap": "The cover"
+        },
+        {
+          "file": "sadiq-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "People seated in a circle inside a tent, around a figure marked with a gold disc",
+          "cap": "The debate in the tent"
+        },
+        {
+          "file": "sadiq-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A house at night with fire at its door and a figure with a gold disc walking through it",
+          "cap": "The fire at his door"
+        },
+        {
+          "file": "sadiq-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-kazim",
+      "title": "Life of Imam al-Kazim",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Ka",
+        "bg": "#2a2e1a",
+        "fg": "#c9d08a"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Kazim, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الكاظم, that tells the life of Imam al-Kazim from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 21 chapters, from al-Abwa' to the prisons of Basra and Baghdad",
+        "Animated scenes for the field of barley, the two domes and the bridge of Baghdad",
+        "A play button that scrolls and reads the page aloud",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/kazim-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "kazim-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a walled room seen from outside at night with a shape lying on its floor and two men watching from a roof, beside the title in Arabic calligraphy",
+          "cap": "The cover: the room where he was held"
+        },
+        {
+          "file": "kazim-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A field of green barley at dusk with a white mule and two figures in it",
+          "cap": "The field of barley"
+        },
+        {
+          "file": "kazim-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A bier carried onto a bridge over a river in pale light, with people gathering",
+          "cap": "The bridge of Baghdad"
+        },
+        {
+          "file": "kazim-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-rida",
+      "title": "Life of Imam al-Rida",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Ri",
+        "bg": "#33190f",
+        "fg": "#f0b48a"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Rida, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الرضا, that tells the life of Imam al-Rida from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 21 chapters, from Medina to Tus, by way of Nishapur and Merv",
+        "Animated scenes for Nishapur, the Eid prayer and the debates at court",
+        "A play button that scrolls and reads the page aloud",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/rida-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "rida-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a crowd around a white mule that carries a curtained litter at sunset, beside the title in Arabic calligraphy",
+          "cap": "The cover: Nishapur"
+        },
+        {
+          "file": "rida-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A bright hall with arched windows, scholars seated in rows before a figure marked with a gold disc",
+          "cap": "The debates at court"
+        },
+        {
+          "file": "rida-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A figure in blue walking out at sunrise, with soldiers standing beside their horses",
+          "cap": "The Eid prayer"
+        },
+        {
+          "file": "rida-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-jawad",
+      "title": "Life of Imam al-Jawad",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "Ja",
+        "bg": "#2a1430",
+        "fg": "#f0a6c8"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Jawad, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الجواد, that tells the life of Imam al-Jawad from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 25 chapters, from Medina to Baghdad",
+        "Animated scenes for the hunting question, the lote tree and the thief's hand",
+        "A play button that scrolls and reads the page aloud",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "November 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/jawad-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "jawad-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a row of arches against a rose dusk sky with people seated beneath them, beside the title in Arabic calligraphy",
+          "cap": "The cover"
+        },
+        {
+          "file": "jawad-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A tree in full leaf at night with a figure beside it and a crowd watching",
+          "cap": "The lote tree that came into leaf"
+        },
+        {
+          "file": "jawad-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A garden at sunset with palms, men seated in rows and a small figure with a gold disc walking toward them",
+          "cap": "The lineage readers in the garden"
+        },
+        {
+          "file": "jawad-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
