@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ibrahim Fneich, senior software engineer</title>
 <meta name="description" content="Payment systems by day. Websites and apps for shops, firms and my own use the rest of the time.">
 <link rel="canonical" href="https://ibrahimfneich.github.io/">
@@ -12,105 +12,92 @@
 <meta property="og:url" content="https://ibrahimfneich.github.io/">
 <meta property="og:image" content="https://ibrahimfneich.github.io/assets/shots/harir-kashan-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/sky.webp" as="image">
+<link rel="stylesheet" href="/assets/site.css?v=2.0.0">
+<script>document.documentElement.className = "js"</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="wrap">
-<nav class="nav" aria-label="Main">
-<a class="me" href="/">Ibrahim Fneich</a>
-<ul>
-<li><a href="/#work">Work</a></li>
-<li><a href="/#about">About</a></li>
-<li><a href="/#contact">Contact</a></li>
-<li><a class="go" href="https://github.com/IbrahimFneich">GitHub</a></li>
-</ul>
+<div class="frame">
+<canvas class="sky-glow" aria-hidden="true"></canvas>
+<canvas class="sky-dust" aria-hidden="true"></canvas>
+<div class="page page--home" data-title="Ibrahim Fneich, senior software engineer">
+<header class="bar">
+<nav class="menu" aria-label="Main">
+<a class="menu__brand" href="/" aria-label="Ibrahim Fneich, home">ibrahim<i aria-hidden="true"></i></a>
+<button class="menu__toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+<div class="menu__links"><a class="menu__link" href="/" aria-current="page"><small>1</small><span class="sr">Home</span><span class="flip" aria-hidden="true"><span class="flip__a"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span><span class="flip__b"><span style="--i:0">H</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">e</span></span></span></a><a class="menu__link" href="/about/"><small>2</small><span class="sr">About</span><span class="flip" aria-hidden="true"><span class="flip__a"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span><span class="flip__b"><span style="--i:0">A</span><span style="--i:1">b</span><span style="--i:2">o</span><span style="--i:3">u</span><span style="--i:4">t</span></span></span></a><a class="menu__link" href="/work/"><small>3</small><span class="sr">Work</span><span class="flip" aria-hidden="true"><span class="flip__a"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span></span><span class="flip__b"><span style="--i:0">W</span><span style="--i:1">o</span><span style="--i:2">r</span><span style="--i:3">k</span></span></span></a><a class="menu__link" href="/contact/"><small>4</small><span class="sr">Contact</span><span class="flip" aria-hidden="true"><span class="flip__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span></span><span class="flip__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span></span></span></a></div>
 </nav>
-<main id="main">
-<div class="grid">
-<div class="tile green s2 r2">
-<div class="label">Senior software engineer · Lebanon</div>
-<div>
-<h1>Ibrahim Fneich</h1>
-<p style="margin-top:12px">Payment systems by day. Websites and apps for shops, firms and my own use the rest of the time.</p>
+<div class="chips">
+<span class="chip chip--clock" data-clock="Asia/Beirut" aria-label="Local time in Lebanon"></span>
+<span class="chip"><i class="pulse" aria-hidden="true"></i>Based in Lebanon</span>
+<a class="chip chip--ink" href="mailto:fneichibrahim@gmail.com"><span class="sr">Contact me</span><span class="flip" aria-hidden="true"><span class="flip__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">m</span><span style="--i:9">e</span></span><span class="flip__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">m</span><span style="--i:9">e</span></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 10.8 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
-<div class="btns">
-<a class="btn white" href="#work">See the work</a>
-<a class="btn line" href="mailto:fneichibrahim@gmail.com">Email me</a>
+</header>
+<main id="main" tabindex="-1">
+<h1 class="sr">Ibrahim Fneich, senior software engineer based in Lebanon</h1>
+<div class="desk" data-layouts="{&quot;d&quot;:[[[-440,-285],[-275,-150],[-430,-10],[-290,150],[175,-290],[365,-175],[215,-5],[370,140]],[[-300,-290],[-440,-140],[-270,5],[-430,170],[350,-285],[190,-160],[370,-20],[230,165]],[[-440,-270],[-250,-215],[-400,-60],[-270,95],[160,-300],[330,-200],[370,-40],[200,110]],[[-380,-295],[-440,-120],[-265,-40],[-400,130],[250,-290],[370,-150],[170,-120],[300,95]]],&quot;m&quot;:[[[-160,-352],[-74,-296],[12,-350],[100,-298],[-158,248],[-72,206],[16,256],[102,210]],[[-150,-300],[-66,-356],[22,-300],[104,-350],[-160,210],[-74,258],[12,212],[100,254]],[[-162,-330],[-80,-290],[8,-345],[98,-305],[-152,230],[-64,205],[24,250],[106,215]],[[-158,-296],[-76,-350],[10,-292],[98,-345],[-160,255],[-76,212],[10,258],[100,208]]]}"><div class="desk__mid">
+<nav class="files" aria-label="Selected projects">
+<a class="item" href="/work/harir-kashan/" data-peek-img="/assets/shots/harir-kashan-1.jpg" data-peek-alt="Opening screen: a rolled carpet above the shop&#x27;s name in large gold Arabic letters on dark red" data-peek-title="Harir Kashan" data-peek-kind="Prototype" data-peek-line="A one-page website for a Persian carpet shop in Beirut, in English and Arabic." style="--x:-440px;--y:-285px;--mx:-160px;--my:-352px;--r:-12deg"><span class="item__tile"><span class="ico" data-n="2" style="--bg:#6a1523;--fg:#e7b23b" aria-hidden="true">HK</span></span><span class="item__name">Harir Kashan</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/kalyx/" data-peek-img="/assets/shots/kalyx-1.jpg" data-peek-alt="Kalyx home page in English: the line Your partner for success beside a stack of gold and burgundy chevrons" data-peek-title="Kalyx" data-peek-kind="Client site" data-peek-line="The website of a business development and executive consulting firm, in English and Arabic." style="--x:-275px;--y:-150px;--mx:-74px;--my:-296px;--r:12deg"><span class="item__tile"><span class="ico" data-n="1" style="--bg:#6c1d3c;--fg:#f0c35a" aria-hidden="true">K</span></span><span class="item__name">Kalyx</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/nolan-life/" data-peek-img="/assets/shots/nolan-1.jpg" data-peek-alt="Opening screen: the name NOLAN in huge yellow letters on black" data-peek-title="Nolan Life" data-peek-kind="Scroll film" data-peek-line="A scrolling tribute to Christopher Nolan, with a different effect for every film." style="--x:-430px;--y:-10px;--mx:12px;--my:-350px;--r:-12deg"><span class="item__tile"><span class="ico" data-n="1" style="--bg:#0c0c0c;--fg:#f6b91a" aria-hidden="true">N</span></span><span class="item__name">Nolan Life</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/al-moussawi-signs/" data-peek-img="/assets/shots/signs-1.jpg" data-peek-alt="Home page: the line Signs that make your shop impossible to miss beside a lit shop sign" data-peek-title="Al-Moussawi Signs &amp; More" data-peek-kind="Prototype" data-peek-line="A website for a Beirut sign workshop, with a plexi store and two design tools." style="--x:-290px;--y:150px;--mx:100px;--my:-298px;--r:12deg"><span class="item__tile"><span class="ico" data-n="2" style="--bg:#171233;--fg:#ff6a2b" aria-hidden="true">AM</span></span><span class="item__name">Al-Moussawi Signs</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/month-plan/" data-peek-img="/assets/shots/plan-card.jpg" data-peek-alt="Three phone screens of the planner: a day, the month and dark mode" data-peek-title="Month Plan" data-peek-kind="App" data-peek-line="An Arabic daily planner for worship in Rajab, Sha&#x27;ban and Ramadan, on the web and as a phone app." style="--x:175px;--y:-290px;--mx:-158px;--my:248px;--r:-12deg"><span class="item__tile"><span class="ico" data-n="2" style="--bg:#1d2757;--fg:#efe6cf" aria-hidden="true">MP</span></span><span class="item__name">Month Plan</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/soussa-fresh-market/" data-peek-img="/assets/shots/soussa-card.jpg" data-peek-alt="Three phone screens of the market app: the tray look, the first look and the tray in Arabic" data-peek-title="Soussa Fresh Market" data-peek-kind="Prototype" data-peek-line="A phone shopping app for a Lebanese market that sends orders on WhatsApp." style="--x:365px;--y:-175px;--mx:-72px;--my:206px;--r:12deg"><span class="item__tile"><span class="ico" data-n="1" style="--bg:#e4efdd;--fg:#d2232a" aria-hidden="true">S</span></span><span class="item__name">Soussa</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/life-of-the-prophet/" data-peek-img="/assets/shots/prophet-1.jpg" data-peek-alt="Cover: a mountain at night with a small light in a cave, beside the title in Arabic calligraphy" data-peek-title="Life of the Prophet Muhammad" data-peek-kind="Scroll film" data-peek-line="An Arabic scroll film on the life of the Prophet Muhammad, with an English version." style="--x:215px;--y:-5px;--mx:16px;--my:256px;--r:-12deg"><span class="item__tile"><span class="ico" data-n="2" style="--bg:#0b1226;--fg:#e3c56e" aria-hidden="true">LP</span></span><span class="item__name">Life of the Prophet</span><span class="sr">: open the page of this project</span></a>
+<a class="item" href="/work/fnex-explains/" data-peek-img="/assets/shots/reels-card.jpg" data-peek-alt="Four reel covers in a row: Greenland on a map, an octopus, the Moon over Australia, a pyramid beside Cleopatra" data-peek-title="fnex explains" data-peek-kind="Reels" data-peek-line="An Instagram channel of short narrated videos, each explaining one fact." style="--x:370px;--y:140px;--mx:102px;--my:210px;--r:12deg"><span class="item__tile"><span class="ico" data-n="2" style="--bg:#d9480f;--fg:#fffdf8" aria-hidden="true">fx</span></span><span class="item__name">fnex explains</span><span class="sr">: open the page of this project</span></a>
+</nav>
+<div class="me">
+<div class="say" aria-live="polite"><p class="say__box"><span class="say__text" data-done="welcome!">welcome!</span></p><svg class="say__tail" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 0h18l-7.8 10.6a1.5 1.5 0 0 1-2.4 0Z"/></svg></div>
+<div class="head"><div class="head__bob"><div class="head__lean"><img src="/assets/face.webp" width="656" height="701" alt="Ibrahim&#x27;s avatar: a 3D cartoon head with long dark hair, a moustache and a full beard" draggable="false"><svg class="eyes" viewBox="114 90 820 876" aria-hidden="true">
+<defs>
+<radialGradient id="iris" cx="50%" cy="60%" r="52%"><stop offset="0" stop-color="#33240f"/><stop offset=".6" stop-color="#674819"/><stop offset=".86" stop-color="#8b6b47"/><stop offset="1" stop-color="#57401f"/></radialGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdc4"/><stop offset=".4" stop-color="#ececec"/><stop offset="1" stop-color="#f5f5f5"/></linearGradient>
+<filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter>
+<clipPath id="eye-l"><path d="M334 561C352 537 384 523 404 523C436 524 462 546 474 567C452 580 420 584 400 583C372 582 348 574 334 561Z"/></clipPath>
+<clipPath id="eye-r"><path d="M587 552C600 525 632 499 662 497C690 496 712 506 722 522C706 540 672 558 640 561C618 563 598 560 587 552Z"/></clipPath>
+</defs>
+<g class="eye" filter="url(#soft)">
+<path fill="url(#white)" d="M334 561C352 537 384 523 404 523C436 524 462 546 474 567C452 580 420 584 400 583C372 582 348 574 334 561Z"/>
+<g clip-path="url(#eye-l)"><g class="iris"><circle cx="410" cy="547" r="40" fill="url(#iris)"/><circle cx="410" cy="548" r="27" fill="#000"/><circle cx="391" cy="535" r="9" fill="#fbfaf9"/><circle cx="428" cy="564" r="3.5" fill="#fff" opacity=".3"/></g></g>
+<path fill="#1a1310" d="M327 564C343 523 381 509 405 509C443 510 471 538 481 570C479 573 476 570 474 567C462 546 436 524 404 523C384 523 352 537 334 561C331 565 328 567 327 564Z"/>
+</g>
+<g class="eye" filter="url(#soft)">
+<path fill="url(#white)" d="M587 552C600 525 632 499 662 497C690 496 712 506 722 522C706 540 672 558 640 561C618 563 598 560 587 552Z"/>
+<g clip-path="url(#eye-r)"><g class="iris"><circle cx="650" cy="522" r="41" fill="url(#iris)"/><circle cx="650" cy="522" r="28" fill="#000"/><circle cx="632" cy="511" r="9" fill="#fafafa"/><circle cx="668" cy="539" r="3.5" fill="#fff" opacity=".3"/></g></g>
+<path fill="#1a1310" d="M580 556C591 517 627 485 662 483C695 482 723 498 730 524C729 527 725 526 722 522C712 506 690 496 662 497C632 499 600 525 587 552C585 557 581 559 580 556Z"/>
+</g>
+</svg></div></div></div>
+<div class="me__line-wrap"><p class="me__line">Hello, my name is Ibrahim.<span class="brk-m"></span> I am a<br> senior software engineer<span class="brk-m"></span> based in Lebanon.</p></div>
 </div>
-</div>
-<div class="tile half"><div class="big-n">5+</div><div class="small push">years in card payments</div></div>
-<div class="tile orange half"><div class="big-n">12</div><div class="small push">sites and apps live</div></div>
-<div class="tile s2">
-<div class="label">Day job</div>
-<p class="lead"><b>Areeba / Verto.</b> Primary engineer of the card clearing engine, across six card schemes, and of the merchant settlement and payout platform.</p>
-</div>
-</div>
-
-<div class="sec" id="work"><h2>Work</h2><span class="small">14 projects, each with its own page</span></div>
-<div class="grid work">
-<a class="card big" href="/work/harir-kashan/"><span class="pic"><img src="/assets/shots/harir-kashan-1.jpg" alt="Opening screen: a rolled carpet above the shop&#x27;s name in large gold Arabic letters on dark red" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Harir Kashan</b><span>Prototype</span></div></a>
-<a class="card" href="/work/kalyx/"><span class="pic"><img src="/assets/shots/kalyx-1.jpg" alt="Kalyx home page in English: the line Your partner for success beside a stack of gold and burgundy chevrons" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Kalyx</b><span>Client site</span></div></a>
-<a class="card" href="/work/nolan-life/"><span class="pic"><img src="/assets/shots/nolan-1.jpg" alt="Opening screen: the name NOLAN in huge yellow letters on black" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Nolan Life</b><span>Scroll film</span></div></a>
-<a class="card" href="/work/al-moussawi-signs/"><span class="pic"><img src="/assets/shots/signs-1.jpg" alt="Home page: the line Signs that make your shop impossible to miss beside a lit shop sign" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Al-Moussawi Signs &amp; More</b><span>Prototype</span></div></a>
-<a class="card" href="/work/month-plan/"><span class="pic"><img src="/assets/shots/plan-card.jpg" alt="Three phone screens of the planner: a day, the month and dark mode" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Month Plan</b><span>App</span></div></a>
-<a class="card" href="/work/soussa-fresh-market/"><span class="pic"><img src="/assets/shots/soussa-card.jpg" alt="Three phone screens of the market app: the tray look, the first look and the tray in Arabic" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Soussa Fresh Market</b><span>Prototype</span></div></a>
-<a class="card" href="/work/month-ledger/"><span class="pic"><img src="/assets/shots/ledger-1.jpg" alt="A month calendar with the money spent or earned written on each day" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Month Ledger</b><span>App</span></div></a>
-<a class="card big" href="/work/life-of-the-prophet/"><span class="pic"><img src="/assets/shots/prophet-1.jpg" alt="Cover: a mountain at night with a small light in a cave, beside the title in Arabic calligraphy" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Life of the Prophet Muhammad</b><span>Scroll film</span></div></a>
-<a class="card" href="/work/life-of-imam-ali/"><span class="pic"><img src="/assets/shots/ali-1.jpg" alt="Cover: scenes from the story painted inside a golden crescent on a dark sky" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Life of Imam Ali</b><span>Scroll film</span></div></a>
-<a class="card" href="/work/ampline/"><span class="pic"><img src="/assets/shots/ampline-1.jpg" alt="Store home page: a phone offer above a row of device types to choose from" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Ampline</b><span>Prototype</span></div></a>
-<a class="card big" href="/work/kalyx-looks/"><span class="pic"><img src="/assets/shots/kalyx-looks-2.jpg" alt="The 3D look: a gold sculpture of the letter y with a pink bud, on burgundy" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Kalyx, design looks</b><span>Prototype</span></div></a>
-<a class="card" href="/work/harir-kashan-looks/"><span class="pic"><img src="/assets/shots/harir-looks-1.jpg" alt="A long runner carpet unrolled across a green tiled floor, beside its price card" loading="lazy" width="1200" height="750"></span><div class="cap"><b>Harir Kashan, three looks</b><span>Prototype</span></div></a>
-<a class="card text" href="/work/notch-panel/"><p>A Mac app that turns the screen notch into a small panel of daily tools.</p><div class="cap"><b>Notch Panel for Mac</b><span>Mac app</span></div></a>
-<a class="card wide" href="/work/fnex-explains/"><span class="pic"><img src="/assets/shots/reels-card.jpg" alt="Four reel covers in a row: Greenland on a map, an octopus, the Moon over Australia, a pyramid beside Cleopatra" loading="lazy" width="1200" height="450"></span><div class="cap"><b>fnex explains</b><span>Reels</span></div></a>
-</div>
-
-<div class="sec" id="about"><h2>About</h2><span class="small">Areeba / Verto, 2021 to now</span></div>
-<div class="grid">
-<div class="tile s2">
-<div class="label">Me</div>
-<p class="lead">I am a senior software engineer in Lebanon. Since 2021 I have worked at Areeba / Verto, where I am the primary engineer of two payment systems: the card clearing engine and the merchant settlement and payout platform.</p><p class="lead">Outside work I design and build websites and apps: a consulting firm&#x27;s website, designs for a carpet shop and a sign maker, scroll films in Arabic, and small apps I use every day. Most of them work in English and Arabic.</p>
-</div>
-<div class="tile s2 r2">
-<div class="label">What I own at work</div>
-<ul class="rows"><li><b>Card clearing engine</b><span>Founding engineer and primary owner. It reads the settlement files the card schemes send and writes the files they expect back, across six schemes, with interchange and fees decided by a rules engine.</span></li><li><b>Merchant settlement and payout platform</b><span>Primary engineer since 2021. It turns card transactions into ledger entries, runs end-of-day settlement, reconciles merchant wallets and pays merchants.</span></li><li><b>Around them</b><span>Work across the acquiring service, the platform&#x27;s shared configuration and newer services on Java 25 and Spring Boot 3.5.</span></li></ul>
-</div>
-<div class="tile s2">
-<div class="label">Tools I work with</div>
-<ul class="chips"><li>Java</li><li>Spring Boot</li><li>Kafka</li><li>PostgreSQL</li><li>Flyway</li><li>Drools</li><li>jPOS and ISO 8583</li><li>Vaadin</li><li>HTML and CSS</li><li>JavaScript</li><li>Python</li><li>Flutter</li><li>Swift</li><li>Laravel</li></ul>
-</div>
-<div class="tile dark s4" id="contact">
-<div class="label">Contact</div>
-<h2>Want to talk about a project?</h2>
-<div class="btns push">
-<a class="btn peach" href="mailto:fneichibrahim@gmail.com">fneichibrahim@gmail.com</a>
-<a class="btn dimline" href="https://github.com/IbrahimFneich">GitHub</a>
-</div>
-</div>
-</div>
+</div></div>
 </main>
 <footer class="foot">
-<div>
-<p>© 2026 Ibrahim Fneich</p>
-<p id="privacy">Privacy notice: this site sets no cookies, keeps nothing on your device and runs no analytics. Its host, GitHub Pages, logs visitor IP addresses for security.</p>
-<p>Font: Manrope, under the <a href="/assets/fonts/OFL.txt">SIL Open Font License</a>.</p>
-</div>
-<button type="button" id="ver" aria-haspopup="dialog">Version 1.0.0 · What is new</button>
+<div class="foot__chips"><span class="chip"><i class="pulse" aria-hidden="true"></i>Based in Lebanon</span><a class="chip chip--ink" href="mailto:fneichibrahim@gmail.com"><span class="sr">Contact me</span><span class="flip" aria-hidden="true"><span class="flip__a"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">m</span><span style="--i:9">e</span></span><span class="flip__b"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">a</span><span style="--i:5">c</span><span style="--i:6">t</span><span style="--i:7">&nbsp;</span><span style="--i:8">m</span><span style="--i:9">e</span></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 10.8 11 5M6.2 5H11v4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<p class="foot__copy">© 2026 Ibrahim Fneich</p>
+<ul class="foot__links">
+<li><a href="https://github.com/IbrahimFneich" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="mailto:fneichibrahim@gmail.com">Email</a></li>
+<li><button type="button" data-notes aria-haspopup="dialog">Site notes</button></li>
+</ul>
+<noscript><p class="foot__copy">Privacy notice: This site sets no cookies, keeps nothing on your device and runs no analytics. Its host, GitHub Pages, logs visitor IP addresses for security. The contact page writes your message into your own mail app: the page itself sends nothing.</p></noscript>
 </footer>
 </div>
-<dialog id="news" aria-labelledby="news-h">
-<h2 id="news-h">What is new</h2>
-<h3>Version 1.0.0 · 2026-12-28</h3>
-<ul><li>First version of the site.</li><li>A page for each of 14 projects, with screenshots and a link to the live project.</li><li>An About section and a way to write to me.</li></ul>
-
-<form method="dialog"><button class="btn solid">Close</button></form>
+</div>
+<dialog id="notes" aria-labelledby="notes-h">
+<h2 id="notes-h">Site notes</h2>
+<h3>What is new · version 2.0.0 · 2026-12-28</h3>
+<ul><li>A new look: a sky, my avatar in the middle and the projects around it as icons you can drag.</li><li>Pages slide into each other, and each project opens in a window that scrolls as you scroll.</li><li>New About, Work and Contact pages. The contact page writes the email in your own mail app.</li></ul>
+<details><summary>Earlier versions</summary><h3>Version 1.0.0 · 2026-12-28</h3><ul><li>First version of the site.</li><li>A page for each of 14 projects, with screenshots and a link to the live project.</li><li>An About section and a way to write to me.</li></ul></details>
+<h3 id="privacy">Privacy notice</h3>
+<p>This site sets no cookies, keeps nothing on your device and runs no analytics. Its host, GitHub Pages, logs visitor IP addresses for security. The contact page writes your message into your own mail app: the page itself sends nothing.</p>
+<h3>Credits</h3>
+<p>Font: Inter Tight, under the <a href="/assets/fonts/OFL.txt">SIL Open Font License</a>.</p>
+<form method="dialog"><button class="chip chip--ink">Close</button></form>
 </dialog>
-<script>
-document.getElementById('ver').addEventListener('click', function () {
-  document.getElementById('news').showModal();
-});
-</script>
+<script src="/assets/site.js?v=2.0.0" defer></script>
 </body>
 </html>
