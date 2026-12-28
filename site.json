@@ -1,6 +1,14 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "notes": [
+    [
+      "2.2.0",
+      "2026-12-28",
+      [
+        "Notch Panel for Mac now shows four pictures of its panels: screenshots, downloads, pull requests and network.",
+        "Two design-look pages were taken down. The Work page shows 20 projects."
+      ]
+    ],
     [
       "2.1.0",
       "2026-12-28",
@@ -1377,135 +1385,6 @@
       ]
     },
     {
-      "slug": "kalyx-looks",
-      "title": "Kalyx, design looks",
-      "short": "Kalyx looks",
-      "kind": "Prototype",
-      "icon": {
-        "text": "K5",
-        "bg": "#7a1f2e",
-        "fg": "#f3c65b"
-      },
-      "one_liner": "Five designs of the same consulting website, gathered on one page.",
-      "summary": "One page gathers five complete designs that share the same text. Visitors can open any look, switch to another look on the same page, and read each one in English or Arabic.",
-      "highlights": [
-        "Five looks: Calyx, Light, Paper, 3D and Pro",
-        "The same 44 pages in every look",
-        "A gold 3D sculpture of the logo's letter y",
-        "Dots that regroup into a new figure for each chapter",
-        "Tabs that keep your page when you change look"
-      ],
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "three.js",
-        "Python"
-      ],
-      "languages": [
-        "English",
-        "Arabic"
-      ],
-      "started": "December 2026",
-      "links": [
-        {
-          "label": "Open the live site",
-          "url": "https://ibrahimfneich.github.io/kalyx/"
-        }
-      ],
-      "shots": [
-        {
-          "file": "kalyx-looks-2.jpg",
-          "w": 1200,
-          "h": 750,
-          "alt": "The 3D look: a gold sculpture of the letter y with a pink bud, on burgundy",
-          "cap": "The 3D look"
-        },
-        {
-          "file": "kalyx-looks-3.jpg",
-          "w": 1200,
-          "h": 750,
-          "alt": "The Paper look: a large serif headline beside the letter y drawn in gold dots",
-          "cap": "The Paper look"
-        },
-        {
-          "file": "kalyx-looks-1.jpg",
-          "w": 1200,
-          "h": 750,
-          "alt": "The gallery page, with a preview card for each look",
-          "cap": "The gallery page, written when there were four looks"
-        }
-      ]
-    },
-    {
-      "slug": "harir-kashan-looks",
-      "title": "Harir Kashan, three looks",
-      "short": "Harir, three looks",
-      "kind": "Prototype",
-      "icon": {
-        "text": "H3",
-        "bg": "#1f5a46",
-        "fg": "#efe2c0"
-      },
-      "note": "A design made for the shop. It is not the shop's official site.",
-      "one_liner": "A second website for the same carpet shop, with one home page shown in three looks.",
-      "summary": "A separate design for the same Beirut carpet shop. Visitors can switch between three looks from the footer, scroll through carpets that unroll and flip, and browse a list of every carpet with a WhatsApp link.",
-      "highlights": [
-        "Three home page looks: Tiled floor, The showroom, The usual",
-        "488 carpets listed, posted from 2021 to 2026",
-        "A runner that unrolls as you scroll",
-        "A pile of eight carpets that flip one after another",
-        "Silk pieces that change with the light"
-      ],
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Python"
-      ],
-      "languages": [
-        "English"
-      ],
-      "started": "December 2026",
-      "links": [
-        {
-          "label": "Open the live site",
-          "url": "https://ibrahimfneich.github.io/harir-kashan-impeccable/"
-        }
-      ],
-      "shots": [
-        {
-          "file": "harir-looks-1.jpg",
-          "w": 1200,
-          "h": 750,
-          "alt": "A long runner carpet unrolled across a green tiled floor, beside its price card",
-          "cap": "Tiled floor: the runner unrolled"
-        },
-        {
-          "file": "harir-looks-2.jpg",
-          "w": 1200,
-          "h": 750,
-          "alt": "A red and blue carpet on top of a pile, with its size and price beside it",
-          "cap": "The showroom: the pile of carpets"
-        },
-        {
-          "file": "harir-looks-3.jpg",
-          "w": 1200,
-          "h": 750,
-          "alt": "A plain white page with one rolled runner and its price",
-          "cap": "The usual"
-        },
-        {
-          "file": "harir-looks-p.jpg",
-          "w": 585,
-          "h": 1140,
-          "tall": true,
-          "alt": "The tiled floor look on a phone",
-          "cap": "On a phone"
-        }
-      ]
-    },
-    {
       "slug": "notch-panel",
       "title": "Notch Panel for Mac",
       "kind": "Mac app",
@@ -1513,6 +1392,13 @@
         "text": "NP",
         "bg": "#111114",
         "fg": "#f5f5f7"
+      },
+      "note": "The pictures are the app's own panels, drawn with made-up data.",
+      "card": {
+        "file": "notch-card.jpg",
+        "w": 1200,
+        "h": 750,
+        "alt": "The notch panel open on a list of screenshots"
       },
       "one_liner": "A Mac app that turns the screen notch into a small panel of daily tools.",
       "summary": "The panel widens when the cursor rests on the notch and opens fully on a click. It sorts downloads and screenshots, charts network traffic, lists pull requests to review, and shows morning news.",
@@ -1531,7 +1417,37 @@
       "languages": [
         "English"
       ],
-      "started": "October 2026"
+      "started": "October 2026",
+      "shots": [
+        {
+          "file": "notch-1.jpg",
+          "w": 1200,
+          "h": 620,
+          "alt": "The Files panel open under the notch on its Screenshots list: five thumbnails of the newest captures above a list of months",
+          "cap": "Screenshots: the newest five on a shelf, the rest sorted by month"
+        },
+        {
+          "file": "notch-2.jpg",
+          "w": 1200,
+          "h": 620,
+          "alt": "The Files panel on its Downloads list: nine files, each with the folder it will move to",
+          "cap": "Downloads: where each new file will go"
+        },
+        {
+          "file": "notch-3.jpg",
+          "w": 1200,
+          "h": 620,
+          "alt": "The PRs panel: eight pull requests in rows, each with its repository, author, title, target branch and age",
+          "cap": "Pull requests waiting for a review"
+        },
+        {
+          "file": "notch-4.jpg",
+          "w": 1200,
+          "h": 620,
+          "alt": "The Network panel: today's traffic as bars per hour, with totals per connection and per app",
+          "cap": "Network: traffic per hour and per app"
+        }
+      ]
     },
     {
       "slug": "fnex-explains",
