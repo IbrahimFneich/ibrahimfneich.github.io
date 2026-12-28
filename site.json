@@ -1,6 +1,15 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "notes": [
+    [
+      "2.0.0",
+      "2026-12-28",
+      [
+        "A new look: a sky, my avatar in the middle and the projects around it as icons you can drag.",
+        "Pages slide into each other, and each project opens in a window that scrolls as you scroll.",
+        "New About, Work and Contact pages. The contact page writes the email in your own mail app."
+      ]
+    ],
     [
       "1.0.0",
       "2026-12-28",
@@ -15,33 +24,47 @@
     "name": "Ibrahim Fneich",
     "role": "Senior software engineer",
     "place": "Lebanon",
+    "zone": "Asia/Beirut",
+    "status": "Based in Lebanon",
+    "greeting": "welcome!",
     "email": "fneichibrahim@gmail.com",
     "github": "https://github.com/IbrahimFneich",
-    "years": "5+",
     "intro": "Payment systems by day. Websites and apps for shops, firms and my own use the rest of the time.",
-    "about": [
-      "I am a senior software engineer in Lebanon. Since 2021 I have worked at Areeba / Verto, where I am the primary engineer of two payment systems: the card clearing engine and the merchant settlement and payout platform.",
-      "Outside work I design and build websites and apps: a consulting firm's website, designs for a carpet shop and a sign maker, scroll films in Arabic, and small apps I use every day. Most of them work in English and Arabic."
+    "hello": "Hello, my name is Ibrahim. I'm a senior software engineer at Areeba / Verto in Lebanon, the primary engineer of its card clearing engine and its merchant settlement and payout platform. Outside work I design and build websites and apps.",
+    "work": [
+      {
+        "what": "Senior software engineer (2021 to now)",
+        "where": "@ Areeba / Verto"
+      },
+      {
+        "what": "Card clearing engine",
+        "where": "six card schemes, one rules engine"
+      },
+      {
+        "what": "Merchant settlement and payout",
+        "where": "ledger, end-of-day settlement, payouts"
+      },
+      {
+        "what": "A consulting firm's website",
+        "where": "@ Kalyx, 2026"
+      },
+      {
+        "what": "Designs for a carpet shop and a sign maker",
+        "where": "prototypes, 2026"
+      },
+      {
+        "what": "Scroll films in Arabic and English",
+        "where": "three long story pages, 2026"
+      },
+      {
+        "what": "Apps I use every day",
+        "where": "a planner and a budget calendar, 2026"
+      },
+      {
+        "what": "fnex explains",
+        "where": "short narrated videos, 2026"
+      }
     ],
-    "job": {
-      "company": "Areeba / Verto",
-      "since": "2021",
-      "line": "Primary engineer of the card clearing engine, across six card schemes, and of the merchant settlement and payout platform.",
-      "systems": [
-        {
-          "name": "Card clearing engine",
-          "text": "Founding engineer and primary owner. It reads the settlement files the card schemes send and writes the files they expect back, across six schemes, with interchange and fees decided by a rules engine."
-        },
-        {
-          "name": "Merchant settlement and payout platform",
-          "text": "Primary engineer since 2021. It turns card transactions into ledger entries, runs end-of-day settlement, reconciles merchant wallets and pays merchants."
-        },
-        {
-          "name": "Around them",
-          "text": "Work across the acquiring service, the platform's shared configuration and newer services on Java 25 and Spring Boot 3.5."
-        }
-      ]
-    },
     "stack": [
       "Java",
       "Spring Boot",
@@ -64,7 +87,12 @@
       "slug": "harir-kashan",
       "title": "Harir Kashan",
       "kind": "Prototype",
-      "size": "big",
+      "icon": {
+        "text": "HK",
+        "bg": "#6a1523",
+        "fg": "#e7b23b"
+      },
+      "home": true,
       "note": "A design made for the shop. It is not the shop's official site.",
       "one_liner": "A one-page website for a Persian carpet shop in Beirut, in English and Arabic.",
       "summary": "A single long page that shows the shop's Persian carpets as you scroll. Visitors can open a carpet, filter a catalogue by colour, compare sizes to scale, and send a list of favourites to the shop on WhatsApp.",
@@ -135,6 +163,12 @@
       "slug": "kalyx",
       "title": "Kalyx",
       "kind": "Client site",
+      "icon": {
+        "text": "K",
+        "bg": "#6c1d3c",
+        "fg": "#f0c35a"
+      },
+      "home": true,
       "one_liner": "The website of a business development and executive consulting firm, in English and Arabic.",
       "summary": "A site that presents the firm, its services and its cases. Visitors can read about eight service areas, filter the cases by area, and fill in a consultation request form. A second build runs on Laravel with an admin panel, where the team edits the cases and reads the requests.",
       "highlights": [
@@ -202,6 +236,12 @@
       "slug": "nolan-life",
       "title": "Nolan Life",
       "kind": "Scroll film",
+      "icon": {
+        "text": "N",
+        "bg": "#0c0c0c",
+        "fg": "#f6b91a"
+      },
+      "home": true,
       "note": "An unofficial tribute.",
       "one_liner": "A scrolling tribute to Christopher Nolan, with a different effect for every film.",
       "summary": "A long page that moves through the director's life and films as you scroll. Each film has its own animated scene, and visitors can turn on sound made in the browser.",
@@ -272,7 +312,14 @@
     {
       "slug": "al-moussawi-signs",
       "title": "Al-Moussawi Signs & More",
+      "short": "Al-Moussawi Signs",
       "kind": "Prototype",
+      "icon": {
+        "text": "AM",
+        "bg": "#171233",
+        "fg": "#ff6a2b"
+      },
+      "home": true,
       "note": "A design made for the workshop. It is not the workshop's official site.",
       "one_liner": "A website for a Beirut sign workshop, with a plexi store and two design tools.",
       "summary": "The site presents the workshop's sign types and finished work. Visitors can design a neon sign, build a plexi piece in 3D, search the store, and send an order list on WhatsApp.",
@@ -342,6 +389,12 @@
       "slug": "month-plan",
       "title": "Month Plan",
       "kind": "App",
+      "icon": {
+        "text": "MP",
+        "bg": "#1d2757",
+        "fg": "#efe6cf"
+      },
+      "home": true,
       "one_liner": "An Arabic daily planner for worship in Rajab, Sha'ban and Ramadan, on the web and as a phone app.",
       "summary": "A phone-first app, خطة الشهر, that lists the deeds of each day and the night that follows. Users can tick items, count dhikr, read the full texts, and follow prayer cards step by step. One Flutter codebase produces the web version and the Android and iPhone apps.",
       "highlights": [
@@ -412,7 +465,14 @@
     {
       "slug": "soussa-fresh-market",
       "title": "Soussa Fresh Market",
+      "short": "Soussa",
       "kind": "Prototype",
+      "icon": {
+        "text": "S",
+        "bg": "#e4efdd",
+        "fg": "#d2232a"
+      },
+      "home": true,
       "note": "A design made for the market, with sample products and prices. It is not the market's official app.",
       "one_liner": "A phone shopping app for a Lebanese market that sends orders on WhatsApp.",
       "summary": "A grocery app that installs from the browser and opens without internet after the first visit. Shoppers can search products, choose weights and cuts, fill a basket, and send the order as a WhatsApp message.",
@@ -485,6 +545,11 @@
       "slug": "month-ledger",
       "title": "Month Ledger",
       "kind": "App",
+      "icon": {
+        "text": "ML",
+        "bg": "#16a34a",
+        "fg": "#ffffff"
+      },
       "one_liner": "A budget calendar that installs on an iPhone and works offline.",
       "summary": "A money tracker built around a monthly calendar. Users can add income and spending, set budgets, see charts, track wallets, and share one ledger between two phones.",
       "highlights": [
@@ -547,8 +612,14 @@
     {
       "slug": "life-of-the-prophet",
       "title": "Life of the Prophet Muhammad",
+      "short": "Life of the Prophet",
       "kind": "Scroll film",
-      "size": "big",
+      "icon": {
+        "text": "LP",
+        "bg": "#0b1226",
+        "fg": "#e3c56e"
+      },
+      "home": true,
       "one_liner": "An Arabic scroll film on the life of the Prophet Muhammad, with an English version.",
       "summary": "A long illustrated page, سيرة رسول الله, that follows the Prophet's life in order, from Shia sources. Visitors can scroll through animated scenes, play the narration, or switch the text to English.",
       "highlights": [
@@ -613,6 +684,11 @@
       "slug": "life-of-imam-ali",
       "title": "Life of Imam Ali",
       "kind": "Scroll film",
+      "icon": {
+        "text": "LA",
+        "bg": "#132045",
+        "fg": "#d9b45a"
+      },
       "one_liner": "An Arabic scroll film on the life of Imam Ali, with an English version.",
       "summary": "A long illustrated page, سيرة أمير المؤمنين, that tells the life of Imam Ali from Shia sources. Visitors can scroll through painted scenes, press play to hear it narrated, or switch the text to English.",
       "highlights": [
@@ -677,6 +753,11 @@
       "slug": "ampline",
       "title": "Ampline",
       "kind": "Prototype",
+      "icon": {
+        "text": "A",
+        "bg": "#f2f4f7",
+        "fg": "#12a35b"
+      },
       "note": "A made-up brand. Prices, ratings, stock and orders are placeholders.",
       "one_liner": "A sample online tech store that starts from the device you already own.",
       "summary": "A store for a made-up brand, designed for phones first. Visitors can pick their device to see what fits it, filter and search products, use a cart, and open a demo admin panel.",
@@ -738,8 +819,13 @@
     {
       "slug": "kalyx-looks",
       "title": "Kalyx, design looks",
+      "short": "Kalyx looks",
       "kind": "Prototype",
-      "size": "big",
+      "icon": {
+        "text": "K5",
+        "bg": "#7a1f2e",
+        "fg": "#f3c65b"
+      },
       "one_liner": "Five designs of the same consulting website, gathered on one page.",
       "summary": "One page gathers five complete designs that share the same text. Visitors can open any look, switch to another look on the same page, and read each one in English or Arabic.",
       "highlights": [
@@ -794,7 +880,13 @@
     {
       "slug": "harir-kashan-looks",
       "title": "Harir Kashan, three looks",
+      "short": "Harir, three looks",
       "kind": "Prototype",
+      "icon": {
+        "text": "H3",
+        "bg": "#1f5a46",
+        "fg": "#efe2c0"
+      },
       "note": "A design made for the shop. It is not the shop's official site.",
       "one_liner": "A second website for the same carpet shop, with one home page shown in three looks.",
       "summary": "A separate design for the same Beirut carpet shop. Visitors can switch between three looks from the footer, scroll through carpets that unroll and flip, and browse a list of every carpet with a WhatsApp link.",
@@ -857,6 +949,11 @@
       "slug": "notch-panel",
       "title": "Notch Panel for Mac",
       "kind": "Mac app",
+      "icon": {
+        "text": "NP",
+        "bg": "#111114",
+        "fg": "#f5f5f7"
+      },
       "one_liner": "A Mac app that turns the screen notch into a small panel of daily tools.",
       "summary": "The panel widens when the cursor rests on the notch and opens fully on a click. It sorts downloads and screenshots, charts network traffic, lists pull requests to review, and shows morning news.",
       "highlights": [
@@ -880,7 +977,12 @@
       "slug": "fnex-explains",
       "title": "fnex explains",
       "kind": "Reels",
-      "size": "wide",
+      "icon": {
+        "text": "fx",
+        "bg": "#d9480f",
+        "fg": "#fffdf8"
+      },
+      "home": true,
       "one_liner": "An Instagram channel of short narrated videos, each explaining one fact.",
       "summary": "Vertical videos that take one everyday thing and explain it with drawings, maps and 3D objects. Topics include maps, space, history, money and animals, with sources given in the caption.",
       "highlights": [
