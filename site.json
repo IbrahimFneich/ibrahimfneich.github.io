@@ -1,6 +1,14 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "notes": [
+    [
+      "2.4.0",
+      "2026-12-28",
+      [
+        "A new project page: Tarkovsky Life, a scrolling tribute to the films of Andrei Tarkovsky.",
+        "The Work page now shows 22 projects."
+      ]
+    ],
     [
       "2.3.0",
       "2026-12-28",
@@ -78,7 +86,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "twelve long story pages, 2026"
+        "where": "thirteen long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -400,6 +408,81 @@
         },
         {
           "file": "villeneuve-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The opening screen on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "tarkovsky-life",
+      "title": "Tarkovsky Life",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "T",
+        "bg": "#0a0907",
+        "fg": "#e2ab4e"
+      },
+      "note": "An unofficial tribute.",
+      "one_liner": "A scrolling tribute to Andrei Tarkovsky, with one long drawn take for each of his seven films.",
+      "summary": "A long page that moves through the director's life and films as you scroll. Each film has one slow scene of its own, drawn by the browser from the real places and from the way the film was made, and visitors can turn on sound made in the browser.",
+      "highlights": [
+        "7 films, from Ivan's Childhood to The Sacrifice",
+        "A house on a Baltic shore that burns twice, as it did in 1985, for The Sacrifice",
+        "A rail yard that turns from brown to green for Stalker",
+        "A bell cast and raised by a whole town for Andrei Rublev",
+        "Optional sound that changes from film to film"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/tarkovsky-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "tarkovsky-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Opening screen: the name TARKOVSKY in thin letters over a field at dusk, with a small house, a bare tree and one figure standing in the grass",
+          "cap": "The opening screen"
+        },
+        {
+          "file": "tarkovsky-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A wooden house in flames on a flat shore under black smoke, with a film crew and a camera on rails in front of it",
+          "cap": "The Sacrifice: the house burns"
+        },
+        {
+          "file": "tarkovsky-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Tall green grass growing over rusted machines and rails in front of an empty concrete building",
+          "cap": "Stalker: the grass takes it back"
+        },
+        {
+          "file": "tarkovsky-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A large bell hanging in a timber frame over a round pit, in black and white, with small figures hauling on ropes",
+          "cap": "Andrei Rublev: the bell is raised"
+        },
+        {
+          "file": "tarkovsky-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
