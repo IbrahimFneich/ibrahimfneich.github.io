@@ -17,7 +17,8 @@ Plain HTML, CSS and JavaScript, no framework and no library. One Python script w
 | `assets/face.webp` | My avatar without its eyes. The eyes are drawn by `build.py`, so they can follow the pointer and blink |
 | `assets/sky.webp` | The sky behind every page |
 | `assets/shots/` | Project screenshots |
-| `tools/` | The two scripts that made `face.webp` and `sky.webp` |
+| `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The tab icon: my avatar's head with a thin pale edge, and the same on sky blue for a phone's home screen |
+| `tools/` | The scripts that made `face.webp`, `sky.webp` and the tab icons |
 
 Every page works without JavaScript. With it, links inside the site load in place, so pages slide and the head travels between them.
 
@@ -43,6 +44,7 @@ The home page shows exactly eight icons: the projects marked `"home": true`. To 
 ```
 python3 tools/make_face.py <avatar-cutout.png> face.png     # needs numpy and Pillow
 python3 tools/make_sky.py sky.png 31
+python3 tools/make_icon.py <avatar-cutout.png> .             # writes the three icon files here
 ```
 
 Then turn each into WebP (`cwebp -q 92 -alpha_q 100` for the face, `cwebp -q 78` for the sky). If the avatar changes, the eye shapes in `build.py` (`EYE_L`, `EYE_R` and the circles after them) have to be redrawn to match it.
