@@ -1,6 +1,14 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "notes": [
+    [
+      "2.6.0",
+      "2026-12-29",
+      [
+        "A new project page: Kubrick Life, a scrolling tribute to the films of Stanley Kubrick.",
+        "The Work page now shows 24 projects."
+      ]
+    ],
     [
       "2.5.0",
       "2026-12-28",
@@ -94,7 +102,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "fourteen long story pages, 2026"
+        "where": "fifteen long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -566,6 +574,81 @@
         },
         {
           "file": "fincher-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The opening screen on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "kubrick-life",
+      "title": "Kubrick Life",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "K",
+        "bg": "#050505",
+        "fg": "#e2231a"
+      },
+      "note": "An unofficial tribute.",
+      "one_liner": "A scrolling tribute to Stanley Kubrick, with a drawn scene for each of his thirteen films.",
+      "summary": "A long page that walks through the director's life and films as you scroll, set out like one of his title cards: heavy capitals, white on black, everything on the centre line. Each film has its own scene, drawn by the browser, and visitors can turn on sound made in the browser.",
+      "highlights": [
+        "13 films, from Fear and Desire to Eyes Wide Shut",
+        "A thrown bone that becomes a spacecraft in one cut for 2001: A Space Odyssey",
+        "A hotel corridor seen from behind a boy on a tricycle, and a hedge maze from above, for The Shining",
+        "A ring of light over a round table, with bombers creeping across the wall maps, for Dr. Strangelove",
+        "Optional sound that changes from film to film"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/kubrick-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "kubrick-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Opening screen: the name KUBRICK in heavy capitals across a black gallery lit by white bars, with a black slab and one small figure at the far end",
+          "cap": "The opening screen"
+        },
+        {
+          "file": "kubrick-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A tall black slab seen from its foot against an orange and violet sky, with the sun on its top edge and a crescent moon above",
+          "cap": "2001: A Space Odyssey: the sun over the slab"
+        },
+        {
+          "file": "kubrick-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A hotel corridor with an orange and brown patterned carpet, seen from behind a boy on a tricycle; two girls in blue stand at the far end",
+          "cap": "The Shining: the corridor"
+        },
+        {
+          "file": "kubrick-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A ring of white light hanging over a round table of seated figures in a black room, under three large wall maps crossed by lines",
+          "cap": "Dr. Strangelove: the War Room"
+        },
+        {
+          "file": "kubrick-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
