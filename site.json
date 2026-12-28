@@ -1,6 +1,14 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "notes": [
+    [
+      "2.5.0",
+      "2026-12-28",
+      [
+        "A new project page: Fincher Life, a scrolling tribute to the films of David Fincher.",
+        "The Work page now shows 23 projects."
+      ]
+    ],
     [
       "2.4.0",
       "2026-12-28",
@@ -86,7 +94,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "thirteen long story pages, 2026"
+        "where": "fourteen long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -483,6 +491,81 @@
         },
         {
           "file": "tarkovsky-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The opening screen on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "fincher-life",
+      "title": "Fincher Life",
+      "kind": "Scroll film",
+      "icon": {
+        "text": "F",
+        "bg": "#080a09",
+        "fg": "#c8d25a"
+      },
+      "note": "An unofficial tribute.",
+      "one_liner": "A scrolling tribute to David Fincher, with a drawn scene for each of his thirteen films.",
+      "summary": "A long page that walks through the director's life and films as you scroll, set out like a case file. Each film has its own scene, drawn by the browser, and visitors can turn on sound made in the browser.",
+      "highlights": [
+        "13 films, from Alien 3 to The Further Mis-Adventures of Cliff Booth",
+        "A sheet of signs that turns into letters, one at a time, for Zodiac",
+        "A townhouse cut open from the side, with a camera that goes anywhere in it, for Panic Room",
+        "A car, a van and a box under a line of pylons for Se7en",
+        "Optional sound that changes from film to film"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio"
+      ],
+      "languages": [
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/fincher-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "fincher-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Opening screen: the name FINCHER in typewriter letters over a dark room of shelves, with a figure at a desk under a green lamp and rain on the window",
+          "cap": "The opening screen"
+        },
+        {
+          "file": "fincher-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A sheet of paper on a desk covered in rows of blue signs, some of them already changed into typed letters",
+          "cap": "Zodiac: the cipher gives way"
+        },
+        {
+          "file": "fincher-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A line of pylons across a brown plain, a parked car, three people standing, and a man carrying a box from a white van",
+          "cap": "Se7en: the box arrives"
+        },
+        {
+          "file": "fincher-4.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A house cut open from the side: a woman and a girl inside a steel-walled room with a wall of screens, three men outside it with a gas bottle and a hose",
+          "cap": "Panic Room: the steel room"
+        },
+        {
+          "file": "fincher-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
