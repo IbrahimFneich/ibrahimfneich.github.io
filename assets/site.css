@@ -123,6 +123,7 @@ a.chip--quiet:hover { background: rgba(var(--shade), .62); }
 .item.is-picked .item__name { background: var(--pick); color: #fff; }
 .ico { --z: 70px; display: grid; place-items: center; width: var(--z); height: var(--z); border-radius: 22%; background: var(--bg); color: var(--fg); font-size: calc(var(--z) * .44); font-weight: 640; line-height: 1; letter-spacing: -.05em; box-shadow: inset 0 0 0 .5px rgba(11, 13, 18, .14), 0 8px 16px -10px rgba(var(--shade), .6); }
 .ico[data-n="2"] { font-size: calc(var(--z) * .36); }
+img.ico { background: none; box-shadow: 0 8px 16px -10px rgba(var(--shade), .6); }     /* a drawn icon carries its own tile */
 .folder { width: 70px; height: 58px; margin: 6px 0; filter: drop-shadow(0 8px 10px rgba(var(--shade), .28)); }
 .item--folder .item__tile::before { inset: -4px -12px; border-radius: 12px; }
 .item--folder .item__name { width: 132px; line-height: 1.15; text-align: center; white-space: normal; }
