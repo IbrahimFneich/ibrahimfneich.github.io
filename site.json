@@ -1,6 +1,15 @@
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "notes": [
+    [
+      "2.9.0",
+      "2026-12-29",
+      [
+        "The three buttons at the top of a window now work.",
+        "Red closes the window: a series becomes a folder you can open again, and a project goes back to Work.",
+        "Yellow rolls the window up to its bar. Green brings it to full size."
+      ]
+    ],
     [
       "2.8.0",
       "2026-12-29",
