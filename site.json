@@ -1,6 +1,13 @@
 {
-  "version": "2.6.1",
+  "version": "2.7.0",
   "notes": [
+    [
+      "2.7.0",
+      "2026-12-29",
+      [
+        "The arrow on a project card now opens the live project itself, in a new tab. The rest of the card still opens its page here."
+      ]
+    ],
     [
       "2.6.1",
       "2026-12-29",
