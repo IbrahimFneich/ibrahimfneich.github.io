@@ -119,9 +119,22 @@ def img(s, lazy=True):
     return f'<img src="/assets/shots/{e(s["file"])}" alt="{e(s["alt"])}"{wait} width="{s["w"]}" height="{s["h"]}">'
 
 
-def piece(p):
+def films(site, sid):
+    """The projects of one series, in the order they are listed."""
+    return [p for p in site["projects"] if p.get("series") == sid]
+
+
+def peek(p):
+    """What the preview card over a home icon shows."""
+    shot = pic(p)
+    picture = f' data-peek-img="/assets/shots/{e(shot["file"])}" data-peek-alt="{e(shot["alt"])}"' if shot else ""
+    return picture + f' data-peek-title="{e(p["title"])}" data-peek-kind="{e(p["kind"])}" data-peek-line="{e(p["one_liner"])}"'
+
+
+def piece(p, short=False):
     """One project as a card. Its name is the link to the project's page and covers the whole card;
-    the arrow on the picture opens the live project itself, when there is one."""
+    the arrow on the picture opens the live project itself, when there is one. Inside a series window
+    the card carries the film's short name."""
     shot = pic(p)
     inside = img(shot) if shot else ico(p, " ico--card")
     links = p.get("links", [])
@@ -132,7 +145,8 @@ def piece(p):
         else ""
     )
     return (
-        f'<div class="piece"><a class="piece__name" href="/work/{e(p["slug"])}/"><span>{e(p["title"])}</span>'
+        f'<div class="piece"><a class="piece__name" href="/work/{e(p["slug"])}/">'
+        f'<span>{e(p.get("series_name", p["title"]) if short else p["title"])}</span>'
         f'<span>{e(p["kind"])}</span></a><span class="piece__pic">{inside}{go}</span></div>\n'
     )
 
@@ -263,23 +277,51 @@ def shell(site, key, title, desc, path, image, body):
 
 # ---------- pages ----------
 
+def desk_items(site):
+    """What sits on the home page, in order: the projects marked "home", and one folder per series,
+    standing where the first film of that series is listed."""
+    out, seen = [], set()
+    for p in site["projects"]:
+        sid = p.get("series")
+        if sid and sid not in seen:
+            seen.add(sid)
+            out.append(next(s for s in site["series"] if s["id"] == sid))
+        elif p.get("home"):
+            out.append(p)
+    return out
+
+
 def home(site):
     me, ps = site["me"], site["projects"]
-    picked = [p for p in ps if p.get("home")]
-    files = ""
-    for n, p in enumerate(picked):
+    files = windows = ""
+    for n, thing in enumerate(desk_items(site)):
         (x, y), (mx, my) = LAYOUTS["d"][0][n], LAYOUTS["m"][0][n]
-        shot = pic(p)
-        peek = (
-            f' data-peek-img="/assets/shots/{e(shot["file"])}" data-peek-alt="{e(shot["alt"])}"' if shot else ""
-        ) + f' data-peek-title="{e(p["title"])}" data-peek-kind="{e(p["kind"])}" data-peek-line="{e(p["one_liner"])}"'
+        spot = f'style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;--r:{12 if n % 2 else -12}deg"'
+        if "slug" in thing:
+            files += (
+                f'<a class="item" href="/work/{e(thing["slug"])}/"{peek(thing)} {spot}>'
+                f'<span class="item__tile">{ico(thing)}</span>'
+                f'<span class="item__name">{e(thing.get("short", thing["title"]))}</span>'
+                f'<span class="sr">: open the page of this project</span></a>\n'
+            )
+            continue
+        inside, size = films(site, thing["id"]), f'{len(films(site, thing["id"]))} {thing["unit"]}'
         files += (
-            f'<a class="item" href="/work/{e(p["slug"])}/"{peek} '
-            f'style="--x:{x}px;--y:{y}px;--mx:{mx}px;--my:{my}px;--r:{12 if n % 2 else -12}deg">'
-            f'<span class="item__tile">{ico(p)}</span>'
-            f'<span class="item__name">{e(p.get("short", p["title"]))}</span>'
-            f'<span class="sr">: open the page of this project</span></a>\n'
+            f'<a class="item item--folder" href="/work/#series-{e(thing["id"])}" data-folder="{e(thing["id"])}" {spot}>'
+            f'<span class="item__tile">{FOLDER}</span><span class="item__name">{e(thing["title"])}</span>'
+            f'<span class="item__count">{e(size)}</span><span class="sr">: open this folder</span></a>\n'
         )
+        tiles = "".join(
+            f'<a class="item" href="/work/{e(p["slug"])}/"{peek(p)}><span class="item__tile">{ico(p)}</span>'
+            f'<span class="item__name">{e(p.get("series_name", p["title"]))}</span></a>'
+            for p in inside
+        )
+        windows += f"""<section class="fwin" data-folder="{e(thing['id'])}" aria-labelledby="fwin-{e(thing['id'])}" hidden>
+<h2 class="fwin__bar" id="fwin-{e(thing['id'])}">{e(thing['title'])}<button class="fwin__close" type="button" aria-label="Close the folder"><i></i></button></h2>
+<div class="fwin__in">{tiles}</div>
+<p class="fwin__foot">{e(size)}<span></span></p>
+</section>
+"""
     role = me["role"][0].lower() + me["role"][1:]
     body = f"""<main id="main" tabindex="-1">
 <h1 class="sr">{e(me['name'])}, {e(role)} based in {e(me['place'])}</h1>
@@ -291,7 +333,8 @@ def home(site):
 {face(me)}
 <div class="me__line-wrap"><p class="me__line">Hello, my name is {e(first_name(me))}.<span class="brk-m"></span> I am a<br> {e(role)}<span class="brk-m"></span> based in {e(me['place'])}.</p></div>
 </div>
-</div></div>
+</div>
+{windows}</div>
 </main>
 """
     return shell(site, "home", f"{me['name']}, {role}", me["intro"], "/", pic(ps[0])["file"], body)
@@ -349,11 +392,22 @@ def lede(text):
 
 
 def works(site):
-    me, ps = site["me"], site["projects"]
+    me, ps, rest = site["me"], site["projects"], site["others"]
+    panes = "".join(
+        f"""<section class="pane" id="series-{e(s['id'])}" aria-labelledby="pane-{e(s['id'])}">
+<h2 class="pane__bar" id="pane-{e(s['id'])}">{LIGHTS}{e(s['title'])} <span>· {len(films(site, s['id']))} {e(s['unit'])}</span></h2>
+<div class="pane__in">
+{"".join(piece(p, short=True) for p in films(site, s['id']))}</div>
+</section>
+"""
+        for s in site["series"]
+    )
+    loose = [p for p in ps if not p.get("series")]
     body = f"""<main id="main" tabindex="-1">
 <h1 class="lede">{lede(me['intro'])}</h1>
+{panes}<div class="sec"><h2>{e(rest['title'])}</h2><span class="sec__n">{len(loose)} projects</span><span>{e(rest['note'])}</span></div>
 <div class="shelf">
-{"".join(piece(p) for p in ps)}</div>
+{"".join(piece(p) for p in loose)}</div>
 </main>
 """
     return shell(site, "work", f"Work · {me['name']}", me["intro"], "/work/", pic(ps[0])["file"], body)
@@ -409,11 +463,17 @@ def project(site, i):
         f'<a class="chip chip--ink" href="{e(l["url"])}" target="_blank" rel="noopener">{flip(l["label"])}{ARROW}</a>'
         for l in p.get("links", [])
     )
-    more = "".join(piece(ps[(i + k) % len(ps)]) for k in (1, 2, 3))
+    place, more_title, pool = "", "More work", [x for x in ps if not x.get("series")]
+    if p.get("series"):
+        series, pool = next(s for s in site["series"] if s["id"] == p["series"]), films(site, p["series"])
+        place = f'<a class="chip chip--quiet" href="/work/#series-{e(series["id"])}">{e(series["title"])} · {pool.index(p) + 1} of {len(pool)}</a>'
+        more_title = f"More in {series['title']}"
+    at = pool.index(p)
+    more = "".join(piece(pool[(at + k) % len(pool)]) for k in (1, 2, 3))
     body = f"""<main id="main" tabindex="-1">
 <div class="case-head">
 <h1>{e(p['title'])}</h1>
-<div class="case-head__row"><span class="chip chip--quiet">{e(p['kind'])}</span>{links}</div>
+<div class="case-head__row">{place}<span class="chip chip--quiet">{e(p['kind'])}</span>{links}</div>
 </div>
 <div class="win-track"><div class="win">
 <div class="win__top">
@@ -423,8 +483,8 @@ def project(site, i):
 <div class="win__body"><div class="sheet">
 {sections}</div></div>
 </div></div>
-<section class="more" aria-label="More work">
-<div class="more__bar">{LIGHTS}More work</div>
+<section class="more" aria-label="{e(more_title)}">
+<div class="more__bar">{LIGHTS}{e(more_title)}</div>
 <div class="more__in">
 {more}</div>
 </section>
@@ -524,9 +584,20 @@ def check(site):
                 bad.append(f"{who}: missing picture {s['file']}")
             if not s.get("alt") or not (s.get("cap") or s is p.get("card")):
                 bad.append(f"{who}: picture {s['file']} needs alt text and a caption")
-    on_home = sum(1 for p in site["projects"] if p.get("home"))
+    known = [s["id"] for s in site["series"]]
+    for p in site["projects"]:
+        if p.get("series") and p["series"] not in known:
+            bad.append(f"{p['slug']}: no series is called {p['series']}")
+        if p.get("series") and p.get("home"):
+            bad.append(f"{p['slug']}: a film of a series is not marked \"home\": its folder stands on the home page")
+    for sid in known:
+        if len(films(site, sid)) < 3:
+            bad.append(f"series {sid}: needs at least 3 films, for the row under each film's page")
+    if len([p for p in site["projects"] if not p.get("series")]) < 4:
+        bad.append("fewer than 4 projects outside the series: the row under a project's page needs 3 others")
+    on_home = len(desk_items(site))
     if on_home != HOME_ICONS:
-        bad.append(f"{on_home} projects are marked \"home\": the home page is laid out for exactly {HOME_ICONS}")
+        bad.append(f"{on_home} icons and folders on the home page: it is laid out for exactly {HOME_ICONS}")
     for key, (w, h) in {"d": (150, 110), "m": (58, 88)}.items():
         for n, boxes in enumerate(LAYOUTS[key]):
             if len(boxes) != HOME_ICONS or clash(boxes, w, h):
