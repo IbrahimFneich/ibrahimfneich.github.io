@@ -184,6 +184,52 @@
     const bar = q('.bar'), menu = q('.menu');
     const scroll = calm ? { to(y, ms, done) { page.scrollTop = y; if (done) done(); } } : glide(page, signal);
 
+    /* ---------- windows: the three lights become buttons: close, roll up, full size ---------- */
+    const lightsOf = (box, close, grow) => {
+      const lights = one('.win__lights', box);
+      const [a, b, c] = [['shut', close, '×'], ['roll', 'Roll this window up', '−'], ['grow', grow, '+']].map(([kind, label, mark]) => {
+        const light = Object.assign(document.createElement('button'), { type: 'button', className: `light light--${kind}`, title: label });
+        light.setAttribute('aria-label', label); light.dataset.mark = mark;
+        return light;
+      });
+      lights.replaceChildren(a, b, c); lights.removeAttribute('aria-hidden'); lights.classList.add('is-live');
+      b.setAttribute('aria-pressed', 'false');
+      return { shut: a, roll: b, grow: c };
+    };
+    const morph = (el, change) => {     // a change of height, eased
+      const before = el.offsetHeight; change(); const after = el.offsetHeight;
+      if (!calm && before !== after) el.animate([{ height: `${before}px` }, { height: `${after}px` }], { duration: 320, easing: EASE });
+    };
+    qa('.pane, .more').forEach(box => {
+      const more = box.matches('.more'), body = more ? one('.more__in', box) : box;
+      const [name, count] = more ? [box.getAttribute('aria-label'), `${all('.piece', box).length} projects`] : one('.pane__bar', box).textContent.trim().split(/\s*·\s*/);
+      const whole = more ? (q('.case-head__row a.chip--quiet') || { href: '/work/' }).href : '';     // where the whole list is
+      const { shut, roll, grow } = lightsOf(box, 'Close this window', more ? 'Open the whole list on the Work page' : 'Bring this window to full size');
+      const rollTo = up => morph(body, () => { box.classList.toggle('is-rolled', up); roll.setAttribute('aria-pressed', String(up)); });
+      on(roll, 'click', () => rollTo(!box.classList.contains('is-rolled')));
+      on(grow, 'click', () => {
+        if (more) { go(whole); return; }
+        const big = !box.classList.contains('is-big');
+        morph(box, () => { box.classList.remove('is-rolled'); roll.setAttribute('aria-pressed', 'false'); box.classList.toggle('is-big', big); });
+        grow.setAttribute('aria-pressed', String(big));
+        scroll.to(Math.max(0, page.scrollTop + box.getBoundingClientRect().top - page.getBoundingClientRect().top - 90), 600);
+      });
+      on(shut, 'click', async () => {     // the window closes into a folder that opens it again
+        const stub = Object.assign(document.createElement('button'), { type: 'button', className: `item item--folder stub${more ? ' stub--more' : ''}` });
+        stub.innerHTML = '<span class="item__tile"></span><span class="item__name"></span><span class="item__count"></span>';
+        one('.item__tile', stub).append(one('#folder-art').content.cloneNode(true));
+        one('.item__name', stub).textContent = name; one('.item__count', stub).textContent = count;
+        stub.setAttribute('aria-label', `${name}: open this window again`);
+        if (!calm) await box.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.94)' }], { duration: 200, easing: 'ease-in' }).finished;
+        box.hidden = true; box.before(stub); stub.focus({ preventScroll: true });
+        if (!calm) stub.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+        on(stub, 'click', () => {
+          stub.remove(); box.hidden = false; shut.focus({ preventScroll: true });
+          if (!calm) box.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+        });
+      });
+    });
+
     /* ---------- top bar: glass once scrolled, links fold into a menu when they do not fit, live clock ---------- */
     const glass = () => bar.classList.toggle('is-glass', page.scrollTop > 8);
     on(page, 'scroll', glass, { passive: true }); glass();
@@ -626,7 +672,7 @@
         if (!tabs[n].classList.contains('is-on')) pick(n);
       };
       const measure = () => {
-        const pin = menu.offsetTop + menu.offsetHeight + (parseFloat(getComputedStyle(page).getPropertyValue('--win-gap')) || 30);
+        const pin = page.classList.contains('is-wide') ? 12 : menu.offsetTop + menu.offsetHeight + (parseFloat(getComputedStyle(page).getPropertyValue('--win-gap')) || 30);     // at full size the bar is away
         page.style.setProperty('--pin', `${pin}px`);
         travel = Math.max(0, inside.scrollHeight - inside.clientHeight);
         track.style.height = `${win.offsetHeight + travel}px`;           // tall enough to scroll the whole sheet past
@@ -638,6 +684,20 @@
       const watch = new ResizeObserver(measure); watch.observe(q('.sheet')); watch.observe(page); atEnd(() => watch.disconnect());
       if (document.fonts) document.fonts.ready.then(() => { if (!signal.aborted) measure(); });
       measure();
+
+      // its three lights: red closes the project, yellow rolls the window up to its bars, green gives it the whole frame (Escape leaves)
+      const { shut, roll, grow } = lightsOf(win, 'Close this project', 'Bring this window to full size');
+      grow.setAttribute('aria-pressed', 'false');
+      const set = (rolled, wide) => {
+        win.classList.toggle('is-rolled', rolled); page.classList.toggle('is-wide', wide);
+        roll.setAttribute('aria-pressed', String(rolled)); grow.setAttribute('aria-pressed', String(wide));
+        measure();
+      };
+      on(shut, 'click', () => go((q('.case-head__row a.chip--quiet') || { href: '/work/' }).href));
+      on(roll, 'click', () => set(!win.classList.contains('is-rolled'), false));
+      on(grow, 'click', () => { const wide = !page.classList.contains('is-wide'); set(false, wide); if (wide) scroll.to(Math.max(from, page.scrollTop), 700); });
+      on(document, 'keydown', e => { if (e.key === 'Escape' && page.classList.contains('is-wide')) { set(false, false); grow.focus({ preventScroll: true }); } });
+      tabs.forEach(t => on(t, 'click', () => { if (win.classList.contains('is-rolled')) set(false, page.classList.contains('is-wide')); }, { capture: true }));     // a tab opens a rolled window first
     }
 
     /* ---------- contact: the message is written here and handed to the visitor's own mail app ---------- */

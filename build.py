@@ -271,6 +271,7 @@ def shell(site, key, title, desc, path, image, body):
         + foot(site)
         + "</div>\n</div>\n"
         + notes_dialog(site)
+        + f'<template id="folder-art">{FOLDER}</template>\n'          # what a closed window turns into
         + f'<script src="/assets/site.js?v={site["version"]}" defer></script>\n</body>\n</html>\n'
     )
 
