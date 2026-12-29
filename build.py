@@ -120,13 +120,20 @@ def img(s, lazy=True):
 
 
 def piece(p):
-    """One project as a card: picture, name, kind."""
+    """One project as a card. Its name is the link to the project's page and covers the whole card;
+    the arrow on the picture opens the live project itself, when there is one."""
     shot = pic(p)
     inside = img(shot) if shot else ico(p, " ico--card")
+    links = p.get("links", [])
+    go = (
+        f'<a class="piece__go" href="{e(links[0]["url"])}" target="_blank" rel="noopener" '
+        f'aria-label="{e(links[0]["label"])}: {e(p["title"])}">{ARROW}</a>'
+        if links
+        else ""
+    )
     return (
-        f'<a class="piece" href="/work/{e(p["slug"])}/"><span class="piece__pic">{inside}'
-        f'<span class="piece__go">{ARROW}</span></span>'
-        f'<span class="piece__name"><span>{e(p["title"])}</span><span>{e(p["kind"])}</span></span></a>\n'
+        f'<div class="piece"><a class="piece__name" href="/work/{e(p["slug"])}/"><span>{e(p["title"])}</span>'
+        f'<span>{e(p["kind"])}</span></a><span class="piece__pic">{inside}{go}</span></div>\n'
     )
 
 
