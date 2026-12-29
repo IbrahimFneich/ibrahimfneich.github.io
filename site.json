@@ -1,6 +1,14 @@
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "notes": [
+    [
+      "2.10.0",
+      "2026-12-29",
+      [
+        "Every project has its own drawn icon now, in place of two letters.",
+        "Each icon is a small scene: a rug for the carpet shop, a spinning top for Nolan, the cave on the mountain for the Prophet."
+      ]
+    ],
     [
       "2.9.0",
       "2026-12-29",

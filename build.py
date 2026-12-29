@@ -98,6 +98,9 @@ def face(me, cls="", alt=True):
 
 
 def ico(p, cls=""):
+    """A project's icon: its drawing from tools/make_icons.py, or two letters on a colour until it has one."""
+    if (ROOT / "assets/icons" / f'{p["slug"]}.svg').is_file():
+        return f'<img class="ico{cls}" src="/assets/icons/{e(p["slug"])}.svg" alt="" width="70" height="70">'
     i = p["icon"]
     return (
         f'<span class="ico{cls}" data-n="{len(i["text"])}" style="--bg:{e(i["bg"])};--fg:{e(i["fg"])}" '

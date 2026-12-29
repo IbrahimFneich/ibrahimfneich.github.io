@@ -18,7 +18,8 @@ Plain HTML, CSS and JavaScript, no framework and no library. One Python script w
 | `assets/sky.webp` | The sky behind every page |
 | `assets/shots/` | Project screenshots |
 | `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The tab icon: my avatar's head with a thin pale edge, and the same on sky blue for a phone's home screen |
-| `tools/` | The scripts that made `face.webp`, `sky.webp` and the tab icons |
+| `assets/icons/` | One drawn icon for each project, written by `tools/make_icons.py` |
+| `tools/` | The scripts that made `face.webp`, `sky.webp`, the tab icons and the project icons |
 
 Every page works without JavaScript. With it, links inside the site load in place, so pages slide and the head travels between them.
 
@@ -33,7 +34,7 @@ Every page works without JavaScript. With it, links inside the site load in plac
 ## Add a project
 
 1. Put its screenshots in `assets/shots/` (1200 x 750 for desktop, 585 x 1140 for a phone).
-2. Add an entry to `projects` in `site.json`, with an `icon`: one or two letters and two colours.
+2. Add an entry to `projects` in `site.json`, with an `icon`: one or two letters and two colours. They show until the project has a drawn icon: add its drawing to `tools/make_icons.py` and run it.
 3. Raise `version` and add a line to `notes`.
 4. Run `python3 build.py`.
 
@@ -49,6 +50,7 @@ A series is a set of projects shown together: a window on the Work page, a folde
 python3 tools/make_face.py <avatar-cutout.png> face.png     # needs numpy and Pillow
 python3 tools/make_sky.py sky.png 31
 python3 tools/make_icon.py <avatar-cutout.png> .             # writes the three icon files here
+python3 tools/make_icons.py                                  # draws every project icon into assets/icons/
 ```
 
 Then turn each into WebP (`cwebp -q 92 -alpha_q 100` for the face, `cwebp -q 78` for the sky). If the avatar changes, the eye shapes in `build.py` (`EYE_L`, `EYE_R` and the circles after them) have to be redrawn to match it.
