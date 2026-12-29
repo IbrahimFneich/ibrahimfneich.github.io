@@ -341,6 +341,41 @@
     /* ---------- icons: a click picks one, a double click (second tap, Enter) opens it; home icons can be dragged ---------- */
     const items = qa('.item'), desk = q('.desk');
     const unpick = () => items.forEach(i => i.classList.remove('is-picked'));
+
+    /* a folder on the home page opens a window with the films of its series, on the side of the desk away from the folder */
+    const wins = qa('.fwin');
+    const shutFolders = () => wins.forEach(win => {
+      if (!win.classList.contains('is-on')) return;
+      win.classList.remove('is-on');
+      if (win.contains(document.activeElement)) q(`.item--folder[data-folder="${win.dataset.folder}"]`).focus({ preventScroll: true });
+      setTimeout(() => { if (!win.classList.contains('is-on')) win.hidden = true; }, 260);
+    });
+    const toggleFolder = (folder, byKey) => {
+      const win = wins.find(w => w.dataset.folder === folder.dataset.folder), wasOpen = win.classList.contains('is-on');
+      shutFolders();
+      if (wasOpen) return;
+      win.hidden = false;
+      const room = desk.getBoundingClientRect(), w = win.offsetWidth, h = win.offsetHeight, edge = 8;
+      const box = el => { const r = el.getBoundingClientRect(); return { left: r.left - room.left, right: r.right - room.left, top: r.top - room.top, bottom: r.bottom - room.top }; };
+      const from = box(folder), folders = qa('.item--folder').map(box);
+      const side = room.width / 2 - 190, onLeft = (from.left + from.right) / 2 < room.width / 2;                // side: the free width beside the head and its line
+      // places to try, best first: beside the head on the far side from the folder, then on its own side; a narrow desk: centred
+      const columns = side >= w + 16 ? [room.width - side + (side - w) / 2, (side - w) / 2] : [(room.width - w) / 2];
+      if (!onLeft) columns.reverse();
+      const rows = [from.top - 12, from.bottom + 14, from.top - h - 14, edge, room.height - h - edge];
+      const spots = columns.flatMap(x => rows.map(y => [mid(x, edge, room.width - w - edge), mid(y, edge, room.height - h - edge)]));
+      const covers = ([x, y]) => folders.some(f => x < f.right + 6 && x + w > f.left - 6 && y < f.bottom + 6 && y + h > f.top - 6);
+      const [x, y] = spots.find(spot => !covers(spot)) || spots[0];                                          // a window never lands on a folder
+      Object.assign(win.style, { left: `${x}px`, top: `${y}px` });
+      requestAnimationFrame(() => win.classList.add('is-on'));
+      if (byKey) one('.item', win).focus({ preventScroll: true });
+    };
+    wins.forEach(win => {
+      on(one('.fwin__close', win), 'click', shutFolders);
+      one('.fwin__foot span', win).textContent = matchMedia('(hover: none)').matches ? ' · tap one twice to open it' : ' · double-click one to open it';
+    });
+    on(document, 'keydown', e => { if (e.key === 'Escape') shutFolders(); });
+    on(window, 'resize', shutFolders);
     let pointerKind = 'mouse';
     items.forEach(item => {
       on(item, 'pointerdown', e => { pointerKind = e.pointerType; });
@@ -359,7 +394,7 @@
           if (!grab.moved) {
             if (Math.hypot(dx, dy) < 4) return;
             grab.moved = true; item.setPointerCapture(e.pointerId);
-            unpick(); item.classList.add('is-held', 'is-picked');
+            unpick(); shutFolders(); item.classList.add('is-held', 'is-picked');
           }
           const halfW = desk.clientWidth / grab.scale / 2, halfH = desk.clientHeight / grab.scale / 2;     // keep it on the sky
           item.style.setProperty(grab.keyX, `${mid(grab.x + dx, 8 - halfW, halfW - item.offsetWidth - 8).toFixed(1)}px`);
@@ -368,21 +403,22 @@
         const drop = () => { if (grab && grab.moved) { item.classList.remove('is-held'); item.dataset.dragged = '1'; } grab = null; };
         on(item, 'pointerup', drop); on(item, 'pointercancel', drop);
       }
+      const launch = byKey => (item.dataset.folder ? toggleFolder(item, byKey) : go(item.href));     // a folder opens its window, an icon its page
       on(item, 'click', e => {
         if (item.dataset.dragged) { delete item.dataset.dragged; e.preventDefault(); e.stopPropagation(); return; }     // that was a drag
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
         e.preventDefault(); e.stopPropagation();
-        if (e.detail === 0 || !item.closest('.files')) { go(item.href); return; }     // the keyboard, or the lone folder on About
+        if (e.detail === 0 || !item.closest('.files, .fwin')) { launch(e.detail === 0); return; }     // the keyboard, or the lone folder on About
         const again = item.classList.contains('is-picked');
         unpick(); item.classList.add('is-picked');
-        if (pointerKind !== 'mouse' && again) go(item.href);
+        if (pointerKind !== 'mouse' && again) launch();
       });
-      on(item, 'dblclick', e => { e.preventDefault(); go(item.href); });
+      on(item, 'dblclick', e => { e.preventDefault(); launch(); });
     });
     on(document, 'pointerdown', e => { if (!e.target.closest('.item')) unpick(); });
 
     /* ---------- home: a preview card of the project above its icon ---------- */
-    const previewed = qa('.files .item');
+    const previewed = qa('.files .item, .fwin .item').filter(i => i.dataset.peekTitle);     // folders have no card
     if (previewed.length) {
       const card = Object.assign(document.createElement('div'), { className: 'peek', innerHTML: '<img alt=""><div class="peek__top"><span></span><span></span></div><p class="peek__line"></p><p class="peek__hint"></p>' });
       card.setAttribute('aria-hidden', 'true'); desk.append(card);
@@ -417,11 +453,11 @@
         on(item, 'pointermove', () => { if (item.classList.contains('is-held')) hide(true); });
         on(item, 'pointerup', () => { if (item.dataset.dragged) setTimeout(() => show(item), 60); });
       });
-      on(document, 'pointerdown', e => { if (!e.target.closest('.files .item')) hide(true); });
+      on(document, 'pointerdown', e => { if (!e.target.closest('.item')) hide(true); });
       on(document, 'keydown', e => {
         if (e.key === 'Escape') { hide(true); return; }
         if (e.key !== ' ' || e.target.closest('input, textarea, button')) return;
-        const pick = previewed.find(i => i.classList.contains('is-picked')) || (document.activeElement && document.activeElement.closest('.files .item'));
+        const pick = previewed.find(i => i.classList.contains('is-picked')) || (document.activeElement && document.activeElement.closest('.item'));
         if (!pick) return;
         e.preventDefault();
         if (card.classList.contains('is-on') && shown === pick) hide(true); else show(pick);
@@ -670,11 +706,11 @@
   frame.classList.add('is-live');
 
   async function go(href, record = true) {
-    const url = new URL(href, location.href); url.hash = '';
+    const url = new URL(href, location.href), part = url.hash; url.hash = '';
     if (moving || url.href === shown) return;
     const to = kind(url.href), from = kind(shown);
     const way = !to ? null : to === 'case' ? 'up' : to === from ? null : ORDER[to] > (ORDER[from] || 0) ? 'left' : 'right';
-    const plain = () => { if (record) location.href = url.href; else location.reload(); };
+    const plain = () => { if (record) location.href = url.href + part; else location.reload(); };
     if (!way || calm || location.protocol === 'file:') { plain(); return; }
     moving = true;
     let next, title;
@@ -687,7 +723,9 @@
 
     const old = now.page, oldHead = HEADS[from] && one(HEADS[from], old), start = oldHead && oldHead.getBoundingClientRect(), oldBar = one('.bar', old);
     frame.append(next);
-    if (record) history.pushState({}, '', url.href);
+    const spot = part.length > 1 && next.querySelector('#' + CSS.escape(part.slice(1)));     // a link to one part of the page, such as a series on the Work page
+    if (spot) next.scrollTop = spot.getBoundingClientRect().top - next.getBoundingClientRect().top - 90;
+    if (record) history.pushState({}, '', url.href + part);
     shown = url.href; document.title = title;
     now.off.abort();
     const off = wire(next);

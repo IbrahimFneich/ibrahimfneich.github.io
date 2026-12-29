@@ -37,7 +37,11 @@ Every page works without JavaScript. With it, links inside the site load in plac
 3. Raise `version` and add a line to `notes`.
 4. Run `python3 build.py`.
 
-The home page shows exactly eight icons: the projects marked `"home": true`. To show a new one there, take the mark off another. Where the icons sit is the `LAYOUTS` table at the top of `build.py`.
+The home page shows exactly eight things: the projects marked `"home": true` and one folder for each series. To show a new project there, take the mark off another. Where they sit is the `LAYOUTS` table at the top of `build.py`.
+
+## Series
+
+A series is a set of projects shown together: a window on the Work page, a folder on the home page, and a line such as "Directors · 2 of 5" on each of its pages. `series` in `site.json` lists them. A project joins one with `"series": "<id>"` and `"series_name"`, its short name inside the window. Its place is its order in `projects`. A project in a series is not marked `"home"`: its folder stands on the home page instead.
 
 ## Remake the pictures
 
