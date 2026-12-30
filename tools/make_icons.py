@@ -211,14 +211,14 @@ P["life-of-imam-husayn"] = dict(
     fit=(60, 60, .86),
 )
 
+# Dhul-Fiqar's shapes come from the Life of Imam Ali site. Here the sword lies across the tile, its blade made stouter so the fork reads when small
+ZF = 'transform="translate(58 64) rotate(42) scale(.105 .17) translate(-600 -198)"'
 P["life-of-imam-ali"] = dict(
     pal=["#f3e2a8", "#d9b45a", "#b08a3a"], tilt=0,
-    parts=[
-        (2, "s3", '<path @ d="M27 94A47 47 0 1 1 93 94"/>'),
-        (0, "r1.5", '<path @ d="M55 84V47C55 37 50 27 45 14C56 22 60 31 60 40C60 31 64 22 75 14C70 27 65 37 65 47V84Z"/>'),
-        (1, "f", '<rect @ x="41" y="83" width="38" height="7" rx="3.5"/>'),
-        (2, "f", '<rect @ x="56.5" y="90" width="7" height="13" rx="2"/>'),
-        (1, "f", '<circle @ cx="60" cy="106" r="4.6"/>'),
+    parts=[     # Dhul-Fiqar as the Life of Imam Ali site draws it: a curved blade that forks into two points
+        (0, "r8", f'<path @ {ZF} d="M912 166C770 222 520 252 340 220C270 206 205 160 170 100C200 150 250 210 300 245C220 220 110 170 40 124C120 196 300 292 520 298C700 302 852 254 936 212Z"/>'),
+        (2, "r6", f'<path @ {ZF} d="M948 162C1010 142 1068 118 1108 104C1134 95 1160 108 1158 132C1156 152 1138 162 1122 153C1078 166 1020 186 962 202Z"/>'),
+        (1, "r6", f'<path @ {ZF} d="M902 150C890 146 874 138 870 124C866 108 884 100 894 110C902 118 902 132 916 146L944 160C950 186 946 214 952 240C956 256 968 262 966 276C964 292 940 294 936 278C932 262 944 252 938 236C930 214 926 196 918 186Z"/>'),
     ],
     back='<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset="1" stop-color="#20346e"/></linearGradient><rect width="120" height="120" fill="url(#g)"/><radialGradient id="h" cx=".5" cy=".45" r=".42"><stop offset="0" stop-color="#e3c56e" stop-opacity=".42"/><stop offset="1" stop-color="#e3c56e" stop-opacity="0"/></radialGradient><rect width="120" height="120" fill="url(#h)"/>',
     fit=(60, 60, .9),
