@@ -452,11 +452,14 @@ def project(site, i):
 
     rest = "".join(f'<div class="shots">{figure(s)}</div>' for s in wide[3:])
     phones = f'<div class="shots phones">{"".join(figure(s) for s in tall)}</div>' if tall else ""
+    by = p.get("photos")
+    by = (f'<p class="shots__by">Photographs in these pictures: {e(", ".join(by["by"]))}. Each one\'s source is linked in '
+          f'<a href="{e(by["list"])}" target="_blank" rel="noopener">the film\'s own credits</a>.</p>') if by else ""
     if rest or phones:
         parts.append(("screens", "Screens", f"""<div class="sheet__row">
 <div class="sheet__title"><span class="tag"><small>3</small>Screens</span><h3>A closer look.</h3></div>
 </div>
-{phones}{rest}"""))
+{phones}{rest}{by}"""))
 
     tabs = "".join(
         f'<a class="win__tab{on}" href="#s-{key}" data-go="s-{key}">{ico(p)}<span>{label}</span></a>'
@@ -585,6 +588,8 @@ def check(site):
         for l in p.get("links", []):
             if not l["url"].startswith("https://"):
                 bad.append(f"{who}: link is not https: {l['url']}")
+        if "photos" in p and not (p["photos"].get("by") and str(p["photos"].get("list", "")).startswith("https://")):
+            bad.append(f"{who}: photos needs the photographers and an https link to the list of sources")
         for s in p.get("shots", []) + ([p["card"]] if p.get("card") else []):
             if not (ROOT / "assets/shots" / s["file"]).is_file():
                 bad.append(f"{who}: missing picture {s['file']}")

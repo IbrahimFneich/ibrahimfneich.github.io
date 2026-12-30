@@ -34,6 +34,7 @@ Every page works without JavaScript. With it, links inside the site load in plac
 ## Add a project
 
 1. Put its screenshots in `assets/shots/` (1200 x 750 for desktop, 585 x 1140 for a phone).
+   If a screenshot shows a photograph by someone else, add `"photos"` to the project: `by` lists each photographer with the licence, and `list` is an https link to where the sources are listed. The page then names them under its pictures.
 2. Add an entry to `projects` in `site.json`, with an `icon`: one or two letters and two colours. They show until the project has a drawn icon: add its drawing to `tools/make_icons.py` and run it.
 3. Raise `version` and add a line to `notes`.
 4. Run `python3 build.py`.
