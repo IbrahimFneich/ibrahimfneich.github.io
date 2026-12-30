@@ -672,11 +672,11 @@
         rest.style.paddingTop = `${air}px`;
         rest.style.paddingBottom = `${Math.max(60, view - pinned - size - air - one('.item', rest).offsetHeight - q('.foot').offsetHeight + 8)}px`;
         firstStop = Math.max(0, (leadEnd + topOf(q('.label'))) / 2 - pinned - size / 2);
-        rows = centred.flatMap(({ box, units }) => {                      // the lines as the browser broke them
+        rows = centred.flatMap(({ units, within, small }) => {            // the lines as the browser broke them, each measured from the box its words are placed in
           const found = {};
           units.forEach(u => {
             const top = u.el.offsetTop;
-            (found[top] = found[top] || { box, top, height: u.el.offsetHeight, units: [] }).units.push(Object.assign(u, { left: u.el.offsetLeft, width: u.el.offsetWidth }));
+            (found[top] = found[top] || { box: u.el.offsetParent, top, height: u.el.offsetHeight, units: [], within, small }).units.push(Object.assign(u, { left: u.el.offsetLeft, width: u.el.offsetWidth }));
           });
           return Object.values(found);
         });
@@ -697,9 +697,11 @@
           });
           node.replaceWith(bits);
         });
-        return { box, units };
+        return { units };
       });
-      centred.push({ box: more.offsetParent, units: [{ el: more, x: 0, a: 1 }] });
+      centred.push({ units: [{ el: more, x: 0, a: 1 }] });
+      // a phone has no room for the tool box to open, so there its chips do the same, inside the box
+      centred.push({ units: qa('.tools__box li').map(el => ({ el, x: 0, a: 1 })), within: toolBox, small: true });
 
       const lines = qa('.role span').map(el => ({ el, side: el.closest('.roles__col--l') ? -1 : 1, x: 0 }));
       let raf = 0, split = 0, slide = 0;
@@ -709,10 +711,11 @@
         let busy = false;
         const ease = (from, to, fine = .3) => { if (Math.abs(to - from) <= fine) return to; busy = true; return from + (to - from) * .22; };
         // each line of centred text opens at the head and its two halves step aside. With no room beside it (a phone), the words left under the head fade
-        const cx = h.left + h.width / 2, sky = page.getBoundingClientRect(), boxes = new Map();
+        const cx = h.left + h.width / 2, boxes = new Map(), narrow = phone();
+        const rectOf = el => boxes.get(el) || boxes.set(el, el.getBoundingClientRect()).get(el);
         rows.forEach(row => {
-          const b = boxes.get(row.box) || boxes.set(row.box, row.box.getBoundingClientRect()).get(row.box);
-          const dy = b.top + row.top + row.height / 2 - cy, chord = Math.abs(dy) < ry ? rx * Math.sqrt(1 - (dy / ry) ** 2) : 0;
+          const b = rectOf(row.box), sky = rectOf(row.within || page), idle = row.small && !narrow;     // sky: how far a half may go; idle: on a wide screen the tool box opens by itself
+          const dy = b.top + row.top + row.height / 2 - cy, chord = !idle && Math.abs(dy) < ry ? rx * Math.sqrt(1 - (dy / ry) ** 2) : 0;
           [-1, 1].forEach(side => {
             const half = row.units.filter(u => (b.left + u.left + u.width / 2 < cx) === (side < 0));
             if (!half.length) return;
