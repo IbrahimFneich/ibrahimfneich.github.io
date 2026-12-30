@@ -332,6 +332,20 @@ P["life-of-imam-hadi"] = dict(
     fit=(60, 60, 1),
 )
 
+P["life-of-imam-askari"] = dict(
+    pal=["#efe8d8", "#ffcf6a", "#5a2a7a", "#7d3350", "#cfa8ee"], tilt=0,
+    parts=[
+        (4, "f", f'<path @ d="{sparkle(27, 31, 5.5)}"/>'),
+        (1, "f", f'<path @ d="{crescent((90, 27), 11, (95, 23), 10)}"/>'),
+        (0, "f", '<rect @ x="34" y="43" width="52" height="60" rx="4" transform="rotate(-7 60 73)"/>'),
+        (2, "s2.8", '<path @ d="M43 56H77M43 66H77M43 76H65" transform="rotate(-7 60 73)"/>'),
+        (3, "f", '<circle @ cx="71" cy="90" r="7.5" transform="rotate(-7 60 73)"/>'),
+        (4, "s1.5", '<circle @ cx="71" cy="90" r="3.4" transform="rotate(-7 60 73)"/>'),
+    ],
+    back='<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08060d"/><stop offset="1" stop-color="#2f1a4d"/></linearGradient><rect width="120" height="120" fill="url(#g)"/><radialGradient id="h" cx=".5" cy=".6" r=".46"><stop offset="0" stop-color="#cfa8ee" stop-opacity=".38"/><stop offset="1" stop-color="#cfa8ee" stop-opacity="0"/></radialGradient><rect width="120" height="120" fill="url(#h)"/>',
+    fit=(60, 60, 1),
+)
+
 P["month-ledger"] = dict(
     pal=["#ffffff", "#0c6e31", "#d6efdf", "#f6c453", "#d7961a", "#e9f7ee"], tilt=-6,
     parts=[
