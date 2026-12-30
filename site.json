@@ -1,6 +1,14 @@
 {
-  "version": "2.10.0",
+  "version": "2.11.0",
   "notes": [
+    [
+      "2.11.0",
+      "2026-12-30",
+      [
+        "A new project page: Life of Imam al-Hadi, an Arabic scroll film with narration and an English version.",
+        "The Work page now shows 25 projects."
+      ]
+    ],
     [
       "2.10.0",
       "2026-12-29",
@@ -143,7 +151,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "fifteen long story pages, 2026"
+        "where": "sixteen long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -1726,6 +1734,77 @@
         },
         {
           "file": "jawad-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-hadi",
+      "title": "Life of Imam al-Hadi",
+      "kind": "Scroll film",
+      "series": "imams",
+      "series_name": "al-Hadi",
+      "icon": {
+        "text": "Ha",
+        "bg": "#0a1626",
+        "fg": "#9fd4f3"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Hadi, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام الهادي, that tells the life of Imam al-Hadi from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 31 chapters, from Medina to Samarra",
+        "Animated scenes for the inn that turned into gardens, the night raid and the candle, and the ten sealed slips",
+        "A play button that scrolls and reads the page aloud",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/hadi-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "hadi-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a two-storey inn at dusk with a seated figure with a gold disc under an awning, beside the title in Arabic calligraphy",
+          "cap": "The cover"
+        },
+        {
+          "file": "hadi-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Gardens at night with rays of light, three streams, gazelles and flowering trees, and a man standing before the seated figure",
+          "cap": "The inn that turned into gardens"
+        },
+        {
+          "file": "hadi-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A house cut open at night: a ladder on the wall, a dark stair, and two men with one candle in a doorway",
+          "cap": "The night raid and the candle"
+        },
+        {
+          "file": "hadi-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,

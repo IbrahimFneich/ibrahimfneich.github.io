@@ -318,6 +318,20 @@ P["life-of-imam-jawad"] = dict(
     fit=(60, 60, 1),
 )
 
+P["life-of-imam-hadi"] = dict(
+    pal=["#efe8d8", "#ffcf6a", "#fff6dc", "#9fd4f3"], tilt=0,
+    parts=[
+        (3, "f", f'<path @ d="{sparkle(27, 33, 6)}"/>'),
+        (3, "f", f'<path @ d="{sparkle(94, 46, 4.5)}"/>'),
+        (3, "s3.4", '<path @ d="M40 95H80"/>'),
+        (0, "f", '<rect @ x="53" y="59" width="14" height="34" rx="2.5"/>'),
+        (1, "r1.5", '<path @ d="M60 28C69 41 68 52 60 57C52 52 51 41 60 28Z"/>'),
+        (2, "f", '<ellipse @ cx="60" cy="49.5" rx="2.7" ry="4.8"/>'),
+    ],
+    back='<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a10"/><stop offset="1" stop-color="#143352"/></linearGradient><rect width="120" height="120" fill="url(#g)"/><radialGradient id="h" cx=".5" cy=".4" r=".46"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><rect width="120" height="120" fill="url(#h)"/>',
+    fit=(60, 60, 1),
+)
+
 P["month-ledger"] = dict(
     pal=["#ffffff", "#0c6e31", "#d6efdf", "#f6c453", "#d7961a", "#e9f7ee"], tilt=-6,
     parts=[
