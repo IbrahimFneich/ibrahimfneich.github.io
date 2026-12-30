@@ -131,7 +131,9 @@ def peek(p):
     """What the preview card over a home icon shows."""
     shot = pic(p)
     picture = f' data-peek-img="/assets/shots/{e(shot["file"])}" data-peek-alt="{e(shot["alt"])}"' if shot else ""
-    return picture + f' data-peek-title="{e(p["title"])}" data-peek-kind="{e(p["kind"])}" data-peek-line="{e(p["one_liner"])}"'
+    links = p.get("links", [])          # the card's arrow opens the live project, when there is one
+    live = f' data-peek-go="{e(links[0]["url"])}" data-peek-go-label="{e(links[0]["label"])}: {e(p["title"])}"' if links else ""
+    return picture + live + f' data-peek-title="{e(p["title"])}" data-peek-kind="{e(p["kind"])}" data-peek-line="{e(p["one_liner"])}"'
 
 
 def piece(p, short=False):

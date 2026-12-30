@@ -388,14 +388,18 @@
     const items = qa('.item'), desk = q('.desk');
     const unpick = () => items.forEach(i => i.classList.remove('is-picked'));
 
-    /* a folder on the home page opens a window with the films of its series, on the side of the desk away from the folder */
-    const wins = qa('.fwin');
-    const shutFolders = () => wins.forEach(win => {
-      if (!win.classList.contains('is-on')) return;
-      win.classList.remove('is-on');
-      if (win.contains(document.activeElement)) q(`.item--folder[data-folder="${win.dataset.folder}"]`).focus({ preventScroll: true });
-      setTimeout(() => { if (!win.classList.contains('is-on')) win.hidden = true; }, 260);
-    });
+    /* a folder on the home page opens a window with the films of its series, beside the head; what lies under the window steps out of its way */
+    const wins = qa('.fwin'), icons = qa('.files .item'), self = q('.me');
+    const stepAside = (el, dx, dy) => { el.style.setProperty('--ax', `${dx.toFixed(1)}px`); el.style.setProperty('--ay', `${dy.toFixed(1)}px`); };
+    const shutFolders = () => {
+      [...icons, self].forEach(el => { if (el) { el.style.removeProperty('--ax'); el.style.removeProperty('--ay'); el.classList.remove('is-away'); } });     // everything goes back to its own spot
+      wins.forEach(win => {
+        if (!win.classList.contains('is-on')) return;
+        win.classList.remove('is-on');
+        if (win.contains(document.activeElement)) q(`.item--folder[data-folder="${win.dataset.folder}"]`).focus({ preventScroll: true });
+        setTimeout(() => { if (!win.classList.contains('is-on')) win.hidden = true; }, 260);
+      });
+    };
     const toggleFolder = (folder, byKey) => {
       const win = wins.find(w => w.dataset.folder === folder.dataset.folder), wasOpen = win.classList.contains('is-on');
       shutFolders();
@@ -403,16 +407,59 @@
       win.hidden = false;
       const room = desk.getBoundingClientRect(), w = win.offsetWidth, h = win.offsetHeight, edge = 8;
       const box = el => { const r = el.getBoundingClientRect(); return { left: r.left - room.left, right: r.right - room.left, top: r.top - room.top, bottom: r.bottom - room.top }; };
-      const from = box(folder), folders = qa('.item--folder').map(box);
+      const moved = (b, dx, dy) => ({ left: b.left + dx, right: b.right + dx, top: b.top + dy, bottom: b.bottom + dy });
+      // the sky that can be seen: under the top bar, above the foot (a phone keeps the foot below the screen)
+      const lo = Math.max(edge, box(bar).bottom), foot = box(q('.foot')).top, hi = Math.min(room.height - edge, box(page).bottom - edge, foot > lo ? foot : room.height);
+      // where each icon rests, whatever it is doing right now: its own spot on the stage, as wide as its name
+      const stage = q('.desk__mid'), zero = box(stage), s = parseFloat(getComputedStyle(stage).getPropertyValue('--s')) || 1;
+      const rests = icons.map(icon => {
+        const half = Math.max(icon.offsetWidth, one('.item__name', icon).offsetWidth) / 2, cx = icon.offsetLeft + icon.offsetWidth / 2;
+        return { left: zero.left + (cx - half) * s, right: zero.left + (cx + half) * s, top: zero.top + icon.offsetTop * s, bottom: zero.top + (icon.offsetTop + icon.offsetHeight) * s };
+      });
+      // the head, its bubble and its line: three boxes, at rest. The middle of .me is the middle of the stage, so any other place is a step it has not yet taken back
+      const line = document.createRange(); line.selectNodeContents(q('.me__line'));
+      const now = box(self), backX = zero.left - (now.left + now.right) / 2, backY = zero.top - (now.top + now.bottom) / 2;
+      let me = [q('.me .head'), q('.say__box'), line].map(part => moved(box(part), backX, backY));
+      const from = rests[icons.indexOf(folder)];
       const side = room.width / 2 - 190, onLeft = (from.left + from.right) / 2 < room.width / 2;                // side: the free width beside the head and its line
-      // places to try, best first: beside the head on the far side from the folder, then on its own side; a narrow desk: centred
-      const columns = side >= w + 16 ? [room.width - side + (side - w) / 2, (side - w) / 2] : [(room.width - w) / 2];
+      // places to try: beside the head, the far side from the folder first (a narrow desk: at its edges), then centred
+      const columns = side >= w + 16 ? [room.width - side + (side - w) / 2, (side - w) / 2] : [room.width - w - edge, edge];
       if (!onLeft) columns.reverse();
-      const rows = [from.top - 12, from.bottom + 14, from.top - h - 14, edge, room.height - h - edge];
-      const spots = columns.flatMap(x => rows.map(y => [mid(x, edge, room.width - w - edge), mid(y, edge, room.height - h - edge)]));
-      const covers = ([x, y]) => folders.some(f => x < f.right + 6 && x + w > f.left - 6 && y < f.bottom + 6 && y + h > f.top - 6);
-      const [x, y] = spots.find(spot => !covers(spot)) || spots[0];                                          // a window never lands on a folder
+      columns.push((room.width - w) / 2);
+      const rows = [from.top - 12, from.bottom + 14, from.top - h - 14, lo, hi - h];
+      const spots = columns.flatMap(x => rows.map(y => [mid(x, edge, room.width - w - edge), mid(y, lo, hi - h)]));
+      const shared = ([x, y], b) => Math.max(0, Math.min(x + w, b.right) - Math.max(x, b.left)) * Math.max(0, Math.min(y + h, b.bottom) - Math.max(y, b.top));
+      // the window lands where it hides least. The head counts most (it steps aside only on a desk too small to leave it alone), then the folder that was opened
+      const cost = spot => me.reduce((sum, b) => sum + shared(spot, b), 0) * 1000 + rests.reduce((sum, b) => sum + shared(spot, b) * (b === from ? 20 : 1), 0);
+      const [x, y] = spots.reduce((best, spot) => (cost(spot) < cost(best) ? spot : best));
       Object.assign(win.style, { left: `${x}px`, top: `${y}px` });
+      const hits = (a, b, gap = 8) => a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
+      const pane = { left: x, right: x + w, top: y, bottom: y + h }, inSky = b => b.left >= edge && b.right <= room.width - edge && b.top >= lo && b.bottom <= hi;
+      // a desk too small to keep the window off the head: the head steps aside, right, left, down or up, by the shortest way that stays on the sky
+      const ways = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([ux, uy]) => {
+        const inWay = me.filter(b => (ux ? b.top < pane.bottom + 12 && b.bottom > pane.top - 12 : b.left < pane.right + 12 && b.right > pane.left - 12));
+        const far = Math.max(0, ...inWay.map(b => (ux > 0 ? pane.right + 12 - b.left : ux < 0 ? b.right - pane.left + 12 : uy > 0 ? pane.bottom + 12 - b.top : b.bottom - pane.top + 12)));
+        return [ux * far, uy * far];
+      }).filter(([dx, dy]) => me.every(b => inSky(moved(b, dx, dy)))).sort((a, b) => Math.abs(a[0] + a[1]) - Math.abs(b[0] + b[1]));
+      const shift = me.some(b => hits(b, pane, 0)) && ways[0];
+      if (shift) { stepAside(self, shift[0] / s, shift[1] / s); me = me.map(b => moved(b, ...shift)); }
+      // every icon under the window (or under the head, when it moved) steps to the nearest free place: clear of the window, the head, the other icons and the two bars
+      const under = icons.filter((_, n) => hits(rests[n], pane, 12) || (shift && me.some(b => hits(rests[n], b))));
+      const taken = [...me, ...rests.filter((_, n) => !under.includes(icons[n]))];
+      under.forEach(icon => {
+        const b = rests[icons.indexOf(icon)], away = Math.atan2((b.top + b.bottom) / 2 - (y + h / 2), (b.left + b.right) / 2 - (x + w / 2));
+        let to = null;                                       // rings of growing reach around its own spot, the side away from the window first
+        for (let reach = 8; reach < room.width && !to; reach += 8) {
+          for (let turn = 0; turn <= Math.PI && !to; turn += 8 / reach) {
+            for (const angle of [away + turn, away - turn]) {
+              const spot = moved(b, Math.cos(angle) * reach, Math.sin(angle) * reach);
+              if (inSky(spot) && !hits(spot, pane, 12) && !taken.some(t => hits(spot, t))) { to = spot; break; }
+            }
+          }
+        }
+        if (!to) { icon.classList.add('is-away'); return; }     // no free place left (a phone): it fades out until the window closes
+        taken.push(to); stepAside(icon, (to.left - b.left) / s, (to.top - b.top) / s);
+      });
       requestAnimationFrame(() => win.classList.add('is-on'));
       if (byKey) one('.item', win).focus({ preventScroll: true });
     };
@@ -440,7 +487,8 @@
           if (!grab.moved) {
             if (Math.hypot(dx, dy) < 4) return;
             grab.moved = true; item.setPointerCapture(e.pointerId);
-            unpick(); shutFolders(); item.classList.add('is-held', 'is-picked');
+            grab.x += parseFloat(item.style.getPropertyValue('--ax')) || 0; grab.y += parseFloat(item.style.getPropertyValue('--ay')) || 0;     // it had stepped aside: the drag starts from there
+            unpick(); item.classList.add('is-held', 'is-picked'); shutFolders();
           }
           const halfW = desk.clientWidth / grab.scale / 2, halfH = desk.clientHeight / grab.scale / 2;     // keep it on the sky
           item.style.setProperty(grab.keyX, `${mid(grab.x + dx, 8 - halfW, halfW - item.offsetWidth - 8).toFixed(1)}px`);
@@ -461,13 +509,14 @@
       });
       on(item, 'dblclick', e => { e.preventDefault(); launch(); });
     });
-    on(document, 'pointerdown', e => { if (!e.target.closest('.item')) unpick(); });
+    on(document, 'pointerdown', e => { if (!e.target.closest('.item, .peek')) unpick(); });
 
-    /* ---------- home: a preview card of the project above its icon ---------- */
+    /* ---------- home: a preview card of the project above its icon; its arrow opens the live project ---------- */
     const previewed = qa('.files .item, .fwin .item').filter(i => i.dataset.peekTitle);     // folders have no card
     if (previewed.length) {
-      const card = Object.assign(document.createElement('div'), { className: 'peek', innerHTML: '<img alt=""><div class="peek__top"><span></span><span></span></div><p class="peek__line"></p><p class="peek__hint"></p>' });
+      const card = Object.assign(document.createElement('div'), { className: 'peek', innerHTML: '<img alt=""><div class="peek__top"><span></span><span></span></div><p class="peek__line"></p><div class="peek__foot"><p class="peek__hint"></p><a class="peek__go" target="_blank" rel="noopener" tabindex="-1"></a></div>' });
       card.setAttribute('aria-hidden', 'true'); desk.append(card);
+      const live = one('.peek__go', card); live.append(one('.chip--ink svg', bar).cloneNode(true));     // the same arrow as on the Work cards
       const touch = matchMedia('(hover: none)').matches;
       let shown = null, showSoon = 0, hideSoon = 0;
       const place = item => {
@@ -487,11 +536,15 @@
           one('.peek__top span', card).textContent = d.peekTitle; one('.peek__top span:last-child', card).textContent = d.peekKind;
           one('.peek__line', card).textContent = d.peekLine;
           one('.peek__hint', card).textContent = touch ? 'Tap again to open' : 'Double-click to open';
+          live.hidden = !d.peekGo; if (d.peekGo) { live.href = d.peekGo; live.title = d.peekGoLabel; }
           shown = item;
         }
         place(item); card.classList.add('is-on');
       };
-      const hide = now => { clearTimeout(showSoon); clearTimeout(hideSoon); hideSoon = setTimeout(() => card.classList.remove('is-on'), now ? 0 : 120); };
+      const hide = now => { clearTimeout(showSoon); clearTimeout(hideSoon); hideSoon = setTimeout(() => card.classList.remove('is-on'), now ? 0 : 200); };
+      on(card, 'pointerenter', () => clearTimeout(hideSoon));                       // on the way to its arrow, the card stays
+      on(card, 'pointerleave', e => { if (e.pointerType === 'mouse' && !(shown && shown.classList.contains('is-picked'))) hide(); });
+      on(live, 'click', () => hide(true));                                         // the project opens in a new tab: the card has done its work
       previewed.forEach(item => {
         on(item, 'pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(showSoon); showSoon = setTimeout(() => show(item), 350); } });
         on(item, 'pointerleave', e => { if (e.pointerType === 'mouse' && !item.classList.contains('is-picked')) hide(); });
@@ -499,7 +552,7 @@
         on(item, 'pointermove', () => { if (item.classList.contains('is-held')) hide(true); });
         on(item, 'pointerup', () => { if (item.dataset.dragged) setTimeout(() => show(item), 60); });
       });
-      on(document, 'pointerdown', e => { if (!e.target.closest('.item')) hide(true); });
+      on(document, 'pointerdown', e => { if (!e.target.closest('.item, .peek')) hide(true); });
       on(document, 'keydown', e => {
         if (e.key === 'Escape') { hide(true); return; }
         if (e.key !== ' ' || e.target.closest('input, textarea, button')) return;
@@ -592,7 +645,7 @@
       }
     }
 
-    /* ---------- about: the head stays in the middle; lines and the tool box make room as they pass it ---------- */
+    /* ---------- about: the head stays in the middle; the text, the lines and the tool box make room as they pass it ---------- */
     const story = q('.story');
     if (story) {
       const head = q('.story__head'), lead = q('.story__lead'), more = q('.story__more'), roles = q('.roles'), tools = q('.tools'), toolBox = q('.tools__box'), rest = q('.rest');
@@ -619,8 +672,34 @@
         rest.style.paddingTop = `${air}px`;
         rest.style.paddingBottom = `${Math.max(60, view - pinned - size - air - one('.item', rest).offsetHeight - q('.foot').offsetHeight + 8)}px`;
         firstStop = Math.max(0, (leadEnd + topOf(q('.label'))) / 2 - pinned - size / 2);
+        rows = centred.flatMap(({ box, units }) => {                      // the lines as the browser broke them
+          const found = {};
+          units.forEach(u => {
+            const top = u.el.offsetTop;
+            (found[top] = found[top] || { box, top, height: u.el.offsetHeight, units: [] }).units.push(Object.assign(u, { left: u.el.offsetLeft, width: u.el.offsetWidth }));
+          });
+          return Object.values(found);
+        });
         settle(); nudge();
       };
+
+      // centred text (the opening lines, the two headings, the Scroll button): word by word, so that a line can open at the head
+      let rows = [];
+      const centred = [lead, ...qa('.label')].map(box => {
+        const units = [];
+        [...box.childNodes].forEach(node => {
+          if (node.nodeType !== 3) return;
+          const bits = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(text => {
+            if (!text.trim()) { bits.append(text); return; }
+            const el = Object.assign(document.createElement('span'), { className: 'word', textContent: text });
+            bits.append(el); units.push({ el, x: 0, a: 1 });
+          });
+          node.replaceWith(bits);
+        });
+        return { box, units };
+      });
+      centred.push({ box: more.offsetParent, units: [{ el: more, x: 0, a: 1 }] });
 
       const lines = qa('.role span').map(el => ({ el, side: el.closest('.roles__col--l') ? -1 : 1, x: 0 }));
       let raf = 0, split = 0, slide = 0;
@@ -628,7 +707,25 @@
         raf = 0; if (signal.aborted) return;
         const h = head.getBoundingClientRect(), cy = h.top + h.height / 2, rx = h.width / 2 + (h.width > 150 ? 26 : 8), ry = h.height / 2 + 34;
         let busy = false;
-        const ease = (from, to) => { if (Math.abs(to - from) > .3) busy = true; return from + (to - from) * .22; };
+        const ease = (from, to, fine = .3) => { if (Math.abs(to - from) <= fine) return to; busy = true; return from + (to - from) * .22; };
+        // each line of centred text opens at the head and its two halves step aside. With no room beside it (a phone), the words left under the head fade
+        const cx = h.left + h.width / 2, sky = page.getBoundingClientRect(), boxes = new Map();
+        rows.forEach(row => {
+          const b = boxes.get(row.box) || boxes.set(row.box, row.box.getBoundingClientRect()).get(row.box);
+          const dy = b.top + row.top + row.height / 2 - cy, chord = Math.abs(dy) < ry ? rx * Math.sqrt(1 - (dy / ry) ** 2) : 0;
+          [-1, 1].forEach(side => {
+            const half = row.units.filter(u => (b.left + u.left + u.width / 2 < cx) === (side < 0));
+            if (!half.length) return;
+            const lefts = half.map(u => b.left + u.left), rights = half.map(u => b.left + u.left + u.width), wall = cx + side * chord;     // wall: where this half has to stop
+            const need = chord ? Math.max(0, side < 0 ? Math.max(...rights) - wall : wall - Math.min(...lefts)) : 0;
+            const step = Math.min(need, Math.max(0, side < 0 ? Math.min(...lefts) - sky.left - 10 : sky.right - 10 - Math.max(...rights)));
+            half.forEach((u, n) => {
+              const reach = chord ? (side < 0 ? rights[n] - step - wall : wall - lefts[n] - step) : 0;     // how far the word still reaches under the head
+              u.x = ease(u.x, side * step); u.a = ease(u.a, 1 - mid(reach / 28, 0, 1), .02);
+              u.el.style.translate = `${u.x.toFixed(1)}px 0`; u.el.style.opacity = u.a.toFixed(2);
+            });
+          });
+        });
         lines.forEach(l => {
           const b = l.el.getBoundingClientRect(), dy = b.top + b.height / 2 - cy;
           l.x = ease(l.x, Math.abs(dy) < ry ? l.side * rx * Math.sqrt(1 - (dy / ry) ** 2) : 0);
