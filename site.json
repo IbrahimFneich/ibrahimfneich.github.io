@@ -1,6 +1,13 @@
 {
-  "version": "2.12.0",
+  "version": "2.12.1",
   "notes": [
+    [
+      "2.12.1",
+      "2026-12-30",
+      [
+        "About on a phone: the tool chips now make room for the head too. The ones beside it step aside inside their box, and the ones under it fade until it has passed."
+      ]
+    ],
     [
       "2.12.0",
       "2026-12-30",
