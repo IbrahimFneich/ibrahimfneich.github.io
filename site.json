@@ -1,6 +1,13 @@
 {
-  "version": "2.11.1",
+  "version": "2.11.2",
   "notes": [
+    [
+      "2.11.2",
+      "2026-12-30",
+      [
+        "The card and the page for Life of the Prophet now show its new cover: Mount Nur, one of three paintings the cover changes between."
+      ]
+    ],
     [
       "2.11.1",
       "2026-12-30",
@@ -1083,8 +1090,8 @@
           "file": "prophet-1.jpg",
           "w": 1200,
           "h": 750,
-          "alt": "Cover: a mountain at night with a small light in a cave, beside the title in Arabic calligraphy",
-          "cap": "The cover: Hira by night"
+          "alt": "Cover: a painting shaped like a mountain, with a lit cave at its top and small scenes from the Prophet's life inside it, beside the title in Arabic calligraphy",
+          "cap": "The cover: Mount Nur, one of three paintings"
         },
         {
           "file": "prophet-4.jpg",
