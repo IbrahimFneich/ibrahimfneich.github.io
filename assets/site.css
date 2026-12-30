@@ -368,6 +368,8 @@ img.ico { background: none; box-shadow: 0 8px 16px -10px rgba(var(--shade), .6);
 .phones figure { flex: 0 1 220px; overflow: visible; border-radius: 0; background: none; }
 .phones img { border-radius: 18px; box-shadow: 0 16px 30px -18px rgba(11, 13, 18, .55); }
 .phones figcaption { position: static; max-width: none; margin-top: 12px; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; color: var(--ink-2); }
+.sheet .shots__by { margin-top: -34px; font-size: 12px; line-height: 1.4; }
+.shots__by a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* "More work": three cards in a small window */
 .more { position: relative; width: var(--win-w, 91%); margin: 50px auto 120px; filter: drop-shadow(0 20px 18px rgba(var(--shade), .3)); }
@@ -527,6 +529,7 @@ dialog .chip--ink { padding: 0 16px; }
   .win__addr { gap: 10px; padding: 0 10px; }
   .sheet { gap: 44px; padding: 32px 20px 40px; }
   .sheet section { gap: 30px; }
+  .sheet .shots__by { margin-top: -22px; }
   .sheet__intro { gap: 22px; }
   .sheet h2 { font-size: 24px; }
   .sheet h3 { font-size: 20px; }

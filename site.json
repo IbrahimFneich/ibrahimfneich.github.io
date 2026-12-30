@@ -1,6 +1,14 @@
 {
-  "version": "2.12.1",
+  "version": "2.13.0",
   "notes": [
+    [
+      "2.13.0",
+      "2026-12-30",
+      [
+        "The five Directors pages each have three new pictures, of what the films gained this week: the photographs and the story from the making that follow a film, the Honours section, and the same photographs on a phone.",
+        "Those pictures show photographs by other people, so each of the five pages now names the photographers and their licences, and links to the film's own list of sources."
+      ]
+    ],
     [
       "2.12.1",
       "2026-12-30",
@@ -445,14 +453,44 @@
           "cap": "Dunkirk: the crossing"
         },
         {
+          "file": "nolan-5.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Three black and white photographs in a row under the words Around the film: the cast on stage at a premiere, the burned shell of a helicopter in a street, and a large post office; under them the heading Working late and the opening lines of a story",
+          "cap": "The Dark Knight: around the film"
+        },
+        {
+          "file": "nolan-6.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The word Honours in heavy black letters on cream, four large red numbers with their labels, and a list of awards by year",
+          "cap": "Honours: awards in his own name"
+        },
+        {
           "file": "nolan-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
           "alt": "The opening screen on a phone",
           "cap": "On a phone"
+        },
+        {
+          "file": "nolan-p2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "On a phone: two of the film's numbers, then the photograph of the cast at the premiere with its caption and credit, under the words Around the film",
+          "cap": "Around the film, on a phone"
         }
-      ]
+      ],
+      "photos": {
+        "by": [
+          "Ben Coombs (CC BY-SA 2.0)",
+          "Kim Scarborough (CC BY-SA 2.0)",
+          "Brianbobcat (CC BY-SA 3.0)"
+        ],
+        "list": "https://ibrahimfneich.github.io/nolan-life/#credits"
+      }
     },
     {
       "slug": "villeneuve-life",
@@ -522,14 +560,44 @@
           "cap": "Sicario: dusk"
         },
         {
+          "file": "villeneuve-5.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Three black and white photographs in a row under the words Around the film: five people at a convention table, a flying police car in a museum, and a grand staircase; under them the heading Bergman and the opening lines of a story",
+          "cap": "Blade Runner 2049: around the film"
+        },
+        {
+          "file": "villeneuve-6.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The word Honours in thin wide capitals on pale grey, four large orange numbers with their labels, and a list of awards by year",
+          "cap": "Honours: awards in his own name"
+        },
+        {
           "file": "villeneuve-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
           "alt": "The opening screen on a phone",
           "cap": "On a phone"
+        },
+        {
+          "file": "villeneuve-p2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "On a phone: two of the film's numbers, then the photograph of the convention panel with its caption and credit, under the words Around the film",
+          "cap": "Around the film, on a phone"
         }
-      ]
+      ],
+      "photos": {
+        "by": [
+          "Gage Skidmore (CC BY-SA 2.0)",
+          "zombieite (CC BY 2.0)",
+          "M3peti (CC BY-SA 3.0)"
+        ],
+        "list": "https://ibrahimfneich.github.io/villeneuve-life/#credits"
+      }
     },
     {
       "slug": "tarkovsky-life",
@@ -599,14 +667,45 @@
           "cap": "Andrei Rublev: the bell is raised"
         },
         {
+          "file": "tarkovsky-5.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Four colour photographs in a row under the words Around the film: a village square with a pool of water, a roofless abbey, a flooded church, and a clapperboard marked Nostalghia 1982; under them the heading For Tolya and the opening lines of a story",
+          "cap": "Nostalghia: around the film"
+        },
+        {
+          "file": "tarkovsky-6.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The word Honours in thin serif capitals on cream, four large rust-red numbers with their labels, and a list of awards by year",
+          "cap": "Honours: awards in his own name"
+        },
+        {
           "file": "tarkovsky-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
           "alt": "The opening screen on a phone",
           "cap": "On a phone"
+        },
+        {
+          "file": "tarkovsky-p2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "On a phone: two of the film's numbers, then the photograph of the square and its pool with its caption and credit, under the words Around the film",
+          "cap": "Around the film, on a phone"
         }
-      ]
+      ],
+      "photos": {
+        "by": [
+          "Einaz80 (CC BY-SA 4.0)",
+          "Spike (CC BY-SA 4.0)",
+          "Fiat 500e (CC BY-SA 4.0)",
+          "Francesco Bini (CC BY-SA 4.0)"
+        ],
+        "list": "https://ibrahimfneich.github.io/tarkovsky-life/#credits"
+      }
     },
     {
       "slug": "fincher-life",
@@ -676,14 +775,44 @@
           "cap": "Panic Room: the steel room"
         },
         {
+          "file": "fincher-5.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Three black and white photographs in a row under the words Around the film: five people seated on a festival stage, a university hall across a lawn, and a rowing crew carrying its boat; under them the heading Still waiting and the opening lines of a story",
+          "cap": "The Social Network: around the film"
+        },
+        {
+          "file": "fincher-6.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The word Honours in typewriter capitals on tan paper, four large green numbers with their labels, and a list of awards by year",
+          "cap": "Honours: awards in his own name"
+        },
+        {
           "file": "fincher-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
           "alt": "The opening screen on a phone",
           "cap": "On a phone"
+        },
+        {
+          "file": "fincher-p2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "On a phone: two of the film's numbers, then the photograph of the festival stage with its caption and credit, under the words Around the film",
+          "cap": "Around the film, on a phone"
         }
-      ]
+      ],
+      "photos": {
+        "by": [
+          "Raffi Asdourian (CC BY 2.0)",
+          "chris.rycroft (CC BY 2.0)",
+          "rowfotos (CC BY 2.0)"
+        ],
+        "list": "https://ibrahimfneich.github.io/fincher-life/#credits"
+      }
     },
     {
       "slug": "kubrick-life",
@@ -753,14 +882,44 @@
           "cap": "Dr. Strangelove: the War Room"
         },
         {
+          "file": "kubrick-5.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Three black and white photographs in a row under the words Around the film: a lodge below a snowy mountain, a great hall with tall windows, and a typewriter; under them the heading The Maze and the opening lines of a story",
+          "cap": "The Shining: around the film"
+        },
+        {
+          "file": "kubrick-6.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The word Honours in heavy black capitals, four large red numbers with their labels, and a list of awards by year",
+          "cap": "Honours: awards in his own name"
+        },
+        {
           "file": "kubrick-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
           "alt": "The opening screen on a phone",
           "cap": "On a phone"
+        },
+        {
+          "file": "kubrick-p2.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "On a phone: two of the film's numbers, then the photograph of the lodge with its caption and credit, under the words Around the film",
+          "cap": "Around the film, on a phone"
         }
-      ]
+      ],
+      "photos": {
+        "by": [
+          "US Forest Service (public domain)",
+          "KMPhotoLA1 (CC BY-SA 4.0)",
+          "China Crisis (CC BY-SA 3.0)"
+        ],
+        "list": "https://ibrahimfneich.github.io/kubrick-life/#credits"
+      }
     },
     {
       "slug": "al-moussawi-signs",
