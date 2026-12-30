@@ -1,6 +1,14 @@
 {
-  "version": "2.13.0",
+  "version": "2.14.0",
   "notes": [
+    [
+      "2.14.0",
+      "2026-12-30",
+      [
+        "A new project page: Life of Imam al-Askari, an Arabic scroll film with narration and an English version.",
+        "The Work page now shows 26 projects."
+      ]
+    ],
     [
       "2.13.0",
       "2026-12-30",
@@ -190,7 +198,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "sixteen long story pages, 2026"
+        "where": "seventeen long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -1995,6 +2003,77 @@
         },
         {
           "file": "hadi-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-askari",
+      "title": "Life of Imam al-Askari",
+      "kind": "Scroll film",
+      "series": "imams",
+      "series_name": "al-Askari",
+      "icon": {
+        "text": "As",
+        "bg": "#150d22",
+        "fg": "#cfa8ee"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Askari, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام العسكري, that tells the life of Imam al-Askari from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 32 chapters, from Medina to Samarra",
+        "Animated scenes for the street that fell silent when he rode out, the yard of the lions, and the night in the prison cell",
+        "A play button that scrolls and reads the page aloud",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/askari-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "askari-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a hall of arches at dawn with a spiral minaret behind it, a seated figure with a gold disc on a carpet and two men beside him, next to the title in Arabic calligraphy",
+          "cap": "The cover"
+        },
+        {
+          "file": "askari-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A walled yard at night lit by torches: a standing figure with a gold disc, lions lying on the sand around him, and men watching from the front",
+          "cap": "The yard of the lions"
+        },
+        {
+          "file": "askari-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A crowded street before a palace gate by day, full of riders, horses and mules, with a rider with a gold disc on a white horse in the middle",
+          "cap": "The street that fell silent"
+        },
+        {
+          "file": "askari-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
