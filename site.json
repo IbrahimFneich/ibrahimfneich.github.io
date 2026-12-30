@@ -1,6 +1,16 @@
 {
-  "version": "2.11.2",
+  "version": "2.12.0",
   "notes": [
+    [
+      "2.12.0",
+      "2026-12-30",
+      [
+        "About: the opening lines, the two headings and the Scroll button now step aside as they pass the head, as the list of work does. On a phone there is no room beside the head, so there the words under it fade.",
+        "Home: opening a folder now moves the icons out of its window's way, and they come back when it closes. On a small screen the head steps aside too, and an icon with no free place fades until the window closes.",
+        "Home: a folder's window opens where it hides the least, and no longer under the top bar.",
+        "The preview card over an icon has an arrow at its bottom right that opens the live project in a new tab."
+      ]
+    ],
     [
       "2.11.2",
       "2026-12-30",
