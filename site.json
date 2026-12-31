@@ -1,6 +1,14 @@
 {
-  "version": "2.14.0",
+  "version": "2.15.0",
   "notes": [
+    [
+      "2.15.0",
+      "2026-12-31",
+      [
+        "A new project page: Life of Imam al-Mahdi, an Arabic scroll film with narration and an English version.",
+        "The Work page now shows 27 projects."
+      ]
+    ],
     [
       "2.14.0",
       "2026-12-30",
@@ -198,7 +206,7 @@
       },
       {
         "what": "Scroll films in Arabic and English",
-        "where": "seventeen long story pages, 2026"
+        "where": "eighteen long story pages, 2026"
       },
       {
         "what": "Apps I use every day",
@@ -2074,6 +2082,77 @@
         },
         {
           "file": "askari-p.jpg",
+          "w": 585,
+          "h": 1140,
+          "tall": true,
+          "alt": "The cover on a phone",
+          "cap": "On a phone"
+        }
+      ]
+    },
+    {
+      "slug": "life-of-imam-mahdi",
+      "title": "Life of Imam al-Mahdi",
+      "kind": "Scroll film",
+      "series": "imams",
+      "series_name": "al-Mahdi",
+      "icon": {
+        "text": "Ma",
+        "bg": "#0a130c",
+        "fg": "#a9e08f"
+      },
+      "one_liner": "An Arabic scroll film on the life of Imam al-Mahdi, with an English version.",
+      "summary": "A long illustrated page, سيرة الإمام المهديّ, that tells the life of Imam al-Mahdi from Shia sources. Visitors can scroll through animated scenes, press play to hear it narrated, or switch the text to English.",
+      "highlights": [
+        "His life in 36 chapters, from his birth in Samarra to the last letter of his fourth deputy",
+        "Animated scenes for the sun behind the cloud, the pilgrims' season in Mecca, and the last letter",
+        "A play button that scrolls and reads the page aloud",
+        "An English version of the text",
+        "A list of the books used as sources"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Web Audio",
+        "Python"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "started": "December 2026",
+      "links": [
+        {
+          "label": "Open the live site",
+          "url": "https://ibrahimfneich.github.io/mahdi-life/"
+        }
+      ],
+      "shots": [
+        {
+          "file": "mahdi-1.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "Cover: a plain of fields and palms under a starry night, with a village showing a few lit windows and a stream, next to the title in Arabic calligraphy",
+          "cap": "The cover"
+        },
+        {
+          "file": "mahdi-2.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "The same plain by day under a sky of grey cloud: wheat fields, a stream under a small bridge, camels and farmers at work, beside a line of Arabic text",
+          "cap": "The sun behind the cloud"
+        },
+        {
+          "file": "mahdi-3.jpg",
+          "w": 1200,
+          "h": 750,
+          "alt": "A sheet of old paper covered with lines of script, lying on a patterned carpet, beside three lines of Arabic text",
+          "cap": "The last letter"
+        },
+        {
+          "file": "mahdi-p.jpg",
           "w": 585,
           "h": 1140,
           "tall": true,
