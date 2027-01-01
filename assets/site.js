@@ -174,6 +174,155 @@
   }
 
   /* ==========================================================================
+     Search. One box over the projects, the two series, the tools, the pages and a few things to do.
+     It reads site.json the first time it is opened. What it finds opens in place, like any link.
+     ========================================================================== */
+  const apple = /Mac|iPhone|iPad/.test(navigator.platform);
+  const find = (() => {
+    const box = one('#find');
+    if (!box || !box.showModal) return () => {};
+    const input = one('input', box), list = one('.find__list', box), side = one('.find__side', box), token = one('.find__tool', box), said = one('.find__said', box);
+    if (!apple) all('[data-mod]', box).forEach(key => { key.textContent = 'Ctrl'; });
+    const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text !== undefined) el.textContent = text; return el; };
+    const HEADS = { project: 'Projects', folder: 'Folders', tool: 'Tools', page: 'Pages', act: 'Things to do' };
+    const MARKS = {
+      tool: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 6-4 4 4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      page: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5zM11.5 2.5V6H15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+      act: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+    let rows = null, shown = [], at = 0, tool = null;
+
+    /* everything that can be found, as one flat list */
+    const load = async () => {
+      const got = await fetch(box.dataset.src);
+      if (!got.ok) throw new Error(got.status);
+      const site = await got.json(), series = Object.fromEntries(site.series.map(s => [s.id, s.title]));
+      const projects = site.projects.map(p => ({
+        type: 'project', title: p.title, sub: p.kind, p, live: p.links && p.links[0] ? p.links[0].url : '',
+        hay: [p.title, p.series_name, p.kind, p.one_liner, series[p.series], p.started, ...p.stack, ...p.languages].join(' ').toLowerCase(),
+        run: () => go(`/work/${p.slug}/`),
+      }));
+      const folders = site.series.map(s => {
+        const inside = site.projects.filter(p => p.series === s.id);
+        return { type: 'folder', title: s.title, sub: `${inside.length} ${s.unit}`, inside, hay: `${s.title} ${s.unit}`.toLowerCase(), run: () => go(`/work/#series-${s.id}`) };
+      });
+      const tools = site.me.stack.map(name => {
+        const names = name.split(' and '), inside = site.projects.filter(p => p.stack.some(t => names.includes(t)));     // "HTML and CSS" is two tools on a project
+        const row = { type: 'tool', title: name, sub: inside.length ? `${inside.length} ${inside.length === 1 ? 'project' : 'projects'}` : 'at work', inside, hay: name.toLowerCase(), stay: true };
+        row.run = () => { if (inside.length) { tool = row; input.value = ''; fill(); } };                              // a tool lists what was built with it
+        return row;
+      });
+      const pages = [['Home', '/', 'The desk: my head and eight things to open'], ['About', '/about/', 'Who I am, what I work on, my tools'], ['Work', '/work/', `All ${site.projects.length} projects`], ['Contact', '/contact/', 'Write me a message']]
+        .map(([title, href, line]) => ({ type: 'page', title, sub: 'Page', line, hay: title.toLowerCase(), run: () => go(href) }));
+      const acts = [
+        { title: 'Copy my email address', line: site.me.email, stay: true, run: () => navigator.clipboard.writeText(site.me.email).then(() => 'Copied', () => `Not copied. It is ${site.me.email}`) },
+        { title: 'Write me an email', line: 'Opens your own mail app, addressed to me', run: () => { location.href = `mailto:${site.me.email}`; } },
+        { title: 'Open my GitHub', line: site.me.github.replace('https://', ''), run: () => { window.open(site.me.github, '_blank', 'noopener'); } },
+        { title: 'Read the site notes', line: `Version ${site.version}: what changed, and when`, run: () => one('#notes').showModal() },
+      ].map(act => ({ ...act, type: 'act', sub: 'Action', hay: act.title.toLowerCase() }));
+      rows = [...projects, ...folders, ...tools, ...pages, ...acts];
+    };
+
+    const match = text => {
+      if (tool) return tool.inside.map(p => rows.find(r => r.p === p)).filter(r => r.hay.includes(text));
+      if (!text) return [...rows.filter(r => r.type === 'page'), ...rows.filter(r => r.type === 'project' && r.p.home), ...rows.filter(r => r.type === 'act')];     // before a word is typed: the pages, what is on the desk, what can be done
+      const words = text.split(/\s+/), order = Object.keys(HEADS);
+      const rank = r => (r.title.toLowerCase().startsWith(text) ? 0 : r.title.toLowerCase().includes(text) ? 1 : 2);
+      return rows.filter(r => words.every(word => r.hay.includes(word))).sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || rank(a) - rank(b));
+    };
+
+    const icon = p => {                                       // a project's drawn icon, or its two letters until it has one
+      const img = Object.assign(make('img'), { src: `/assets/icons/${p.slug}.svg`, alt: '' });
+      img.addEventListener('error', () => { const two = make('span', 'find__mark', p.icon.text); Object.assign(two.style, { background: p.icon.bg, color: p.icon.fg }); img.replaceWith(two); });
+      return img;
+    };
+    const mark = r => {
+      if (r.type === 'project') return icon(r.p);
+      const box = make('span', 'find__mark');
+      if (r.type === 'folder') box.append(one('#folder-art').content.cloneNode(true)); else box.innerHTML = MARKS[r.type];
+      return box;
+    };
+    const icons = set => { const grid = make('div', 'find__icons'); set.forEach(p => grid.append(icon(p))); return grid; };
+
+    /* what stands beside the list: the chosen thing, a little larger */
+    const preview = r => {
+      side.replaceChildren();
+      if (!r) return;
+      if (r.type === 'project') {
+        const shot = r.p.card || (r.p.shots || []).find(s => !s.tall);
+        if (shot) side.append(Object.assign(make('img', 'find__shot'), { src: `/assets/shots/${shot.file}`, alt: '' }));
+        const tags = make('p', 'find__tags'); r.p.stack.forEach(t => tags.append(make('span', '', t)));
+        side.append(make('h3', '', r.title), make('p', 'find__meta', `${r.p.kind}, ${r.p.started}`), make('p', '', r.p.one_liner), tags);
+      } else if (r.type === 'folder') side.append(make('h3', '', r.title), make('p', 'find__meta', r.sub), icons(r.inside));
+      else if (r.type === 'tool') side.append(make('h3', '', r.title), make('p', 'find__meta', r.inside.length ? `${r.sub} built with it. Enter lists them.` : 'I use it at work. No project on this site is built with it.'), icons(r.inside));
+      else side.append(make('h3', '', r.title), make('p', 'find__meta', r.line));
+    };
+
+    const pick = n => {
+      at = mid(n, 0, shown.length - 1);
+      all('[role=option]', list).forEach((row, i) => { row.setAttribute('aria-selected', i === at); if (i === at) row.scrollIntoView({ block: 'nearest' }); });
+      if (shown.length) input.setAttribute('aria-activedescendant', `find-${at}`); else input.removeAttribute('aria-activedescendant');
+      preview(shown[at]);
+    };
+    const fill = () => {
+      const text = input.value.trim().toLowerCase();
+      shown = match(text);
+      token.hidden = !tool; token.textContent = tool ? `Built with ${tool.title}` : '';
+      input.placeholder = tool ? 'Filter these, or press delete to go back' : 'Search projects, tools and pages';
+      said.textContent = '';
+      list.replaceChildren();
+      let last = null;
+      shown.forEach((r, n) => {
+        if (r.type !== last && !tool) { const head = make('li', 'find__head', text || r.type !== 'project' ? HEADS[r.type] : 'On the desk'); head.setAttribute('role', 'presentation'); list.append(head); last = r.type; }
+        const row = make('li'); row.id = `find-${n}`; row.dataset.n = n; row.setAttribute('role', 'option');
+        row.append(mark(r), make('span', 'find__name', r.title), make('small', '', r.sub));
+        list.append(row);
+      });
+      if (!shown.length) list.append(make('li', 'find__none', `Nothing here is called “${input.value.trim()}”. Try a tool, such as Flutter, or a kind, such as app.`));
+      pick(0);
+    };
+
+    const run = (r, live) => {
+      if (!r) return;
+      if (live && r.live) { box.close(); window.open(r.live, '_blank', 'noopener'); return; }
+      if (!r.stay) box.close();
+      const told = r.run();
+      if (told && told.then) told.then(words => { said.textContent = words; });
+    };
+    const open = async () => {
+      if (box.open) return;
+      tool = null; input.value = '';
+      box.showModal();
+      if (!rows) {
+        list.replaceChildren(make('li', 'find__none', 'Loading…')); side.replaceChildren();
+        try { await load(); } catch { rows = null; list.replaceChildren(make('li', 'find__none', 'The search could not load. Check your connection, then open it again.')); return; }
+      }
+      fill();
+    };
+
+    input.addEventListener('input', () => { if (rows) fill(); });
+    input.addEventListener('keydown', e => {
+      if (!rows) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); pick(at + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); pick(at - 1); }
+      else if (e.key === 'Enter') { e.preventDefault(); run(shown[at], e.metaKey || e.ctrlKey); }
+      else if (e.key === 'Backspace' && !input.value && tool) { tool = null; fill(); }
+    });
+    list.addEventListener('pointermove', e => { const row = e.target.closest('[role=option]'); if (row && +row.dataset.n !== at) pick(+row.dataset.n); });
+    list.addEventListener('click', e => { const row = e.target.closest('[role=option]'); if (row) run(shown[+row.dataset.n], e.metaKey || e.ctrlKey); });
+    box.addEventListener('click', e => { if (e.target === box) box.close(); });            // a click on the dimmed page around it
+    addEventListener('keydown', e => {
+      const typing = e.target.closest && e.target.closest('input, textarea, [contenteditable]');
+      const combo = e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey;
+      if (!combo && (e.key !== '/' || typing || e.metaKey || e.ctrlKey || e.altKey)) return;
+      if (one('dialog[open]:not(#find)')) return;                                          // the site notes are open
+      e.preventDefault();
+      if (box.open) box.close(); else open();
+    });
+    return open;
+  })();
+
+  /* ==========================================================================
      Everything one page needs. It all stops when the page is swapped out (the returned controller is aborted).
      ========================================================================== */
   function wire(page) {
@@ -247,6 +396,8 @@
     on(toggle, 'click', e => { e.stopPropagation(); open(!menu.classList.contains('is-open')); });
     on(document, 'click', e => { if (!menu.contains(e.target)) open(false); });
     on(document, 'keydown', e => { if (e.key === 'Escape') open(false); });
+    qa('[data-find]').forEach(button => on(button, 'click', find));
+    if (!apple) qa('.bar [data-mod]').forEach(key => { key.textContent = 'Ctrl K'; });
     on(window, 'resize', fitMenu); fitMenu();
     if (document.fonts) document.fonts.ready.then(() => { if (!signal.aborted) fitMenu(); });
 
@@ -389,7 +540,7 @@
     const unpick = () => items.forEach(i => i.classList.remove('is-picked'));
 
     /* a folder on the home page opens a window with the films of its series, beside the head; what lies under the window steps out of its way */
-    const wins = qa('.fwin'), icons = qa('.files .item'), self = q('.me');
+    const wins = qa('.fwin'), icons = qa('.files .item'), self = q('.me'), strip = q('.tour');
     const stepAside = (el, dx, dy) => { el.style.setProperty('--ax', `${dx.toFixed(1)}px`); el.style.setProperty('--ay', `${dy.toFixed(1)}px`); };
     const shutFolders = () => {
       [...icons, self].forEach(el => { if (el) { el.style.removeProperty('--ax'); el.style.removeProperty('--ay'); el.classList.remove('is-away'); } });     // everything goes back to its own spot
@@ -430,7 +581,8 @@
       const spots = columns.flatMap(x => rows.map(y => [mid(x, edge, room.width - w - edge), mid(y, lo, hi - h)]));
       const shared = ([x, y], b) => Math.max(0, Math.min(x + w, b.right) - Math.max(x, b.left)) * Math.max(0, Math.min(y + h, b.bottom) - Math.max(y, b.top));
       // the window lands where it hides least. The head counts most (it steps aside only on a desk too small to leave it alone), then the folder that was opened
-      const cost = spot => me.reduce((sum, b) => sum + shared(spot, b), 0) * 1000 + rests.reduce((sum, b) => sum + shared(spot, b) * (b === from ? 20 : 1), 0);
+      const caption = strip && strip.classList.contains('is-on') ? [box(strip)] : [];           // during the tour, the caption counts as much as the head
+      const cost = spot => [...me, ...caption].reduce((sum, b) => sum + shared(spot, b), 0) * 1000 + rests.reduce((sum, b) => sum + shared(spot, b) * (b === from ? 20 : 1), 0);
       const [x, y] = spots.reduce((best, spot) => (cost(spot) < cost(best) ? spot : best));
       Object.assign(win.style, { left: `${x}px`, top: `${y}px` });
       const hits = (a, b, gap = 8) => a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
@@ -525,7 +677,16 @@
         let x = tile.left + tile.width / 2 - w / 2 - room.left, y = tile.top - h - 12 - room.top, under = false;
         if (y < 8) { y = whole.bottom + 12 - room.top; under = true; }
         x = mid(x, 8, room.width - w - 8); y = mid(y, 8, room.height - h - 8);
-        Object.assign(card.style, { left: `${x}px`, top: `${y}px`, transformOrigin: `${tile.left + tile.width / 2 - room.left - x}px ${under ? 0 : h}px` });
+        let origin = `${tile.left + tile.width / 2 - room.left - x}px ${under ? 0 : h}px`;
+        // during the tour its caption stands at the foot of the desk: a card that would reach it stands beside its icon instead
+        const floor = strip && strip.classList.contains('is-on') ? strip.getBoundingClientRect().top - room.top - 8 : Infinity;
+        if (y + h > floor) {
+          const right = tile.right + 14 - room.left, onRight = right + w <= room.width - 8;
+          x = onRight ? right : tile.left - 14 - w - room.left;
+          y = mid(tile.top + tile.height / 2 - h / 2 - room.top, 8, floor - h);
+          origin = `${onRight ? 0 : w}px ${tile.top + tile.height / 2 - room.top - y}px`;
+        }
+        Object.assign(card.style, { left: `${x}px`, top: `${y}px`, transformOrigin: origin });
       };
       const show = item => {
         clearTimeout(hideSoon);
@@ -596,8 +757,10 @@
         node.replaceWith(bits);
       });
       const done = words.dataset.done;
+      const offerTour = () => { const button = q('.tour-go'); if (button && !signal.aborted) button.classList.add('is-on'); };
       if (calm || introSeen) {
         letters.forEach(s => s.classList.add('on'));
+        offerTour();
       } else {
         introSeen = true;
         me.classList.add('is-waiting'); say.classList.add('is-dark'); say.style.setProperty('--load', 0);
@@ -638,11 +801,108 @@
                 item.style.setProperty('--d', `${n * 60}ms`); item.classList.add('is-flying');
                 requestAnimationFrame(() => requestAnimationFrame(() => item.classList.remove('is-tucked')));
               }), 260);
+              setTimeout(offerTour, 2000);
             }, 200);
           }, 250);
         };
         requestAnimationFrame(count);
       }
+    }
+
+    /* ---------- home: the one-minute tour. A pointer moves by itself and uses the desk as a visitor would.
+       It sends a pointer's own events, so the preview card, the folder windows, the dust and the head answer it as they answer a hand.
+       The words of each stop are in site.json ---------- */
+    const tourGo = q('.tour-go');
+    if (strip && tourGo) {
+      const hand = q('.tour__hand'), said = one('p', strip), bars = all('.tour__bars b', strip), pause = one('[data-tour-do=pause]', strip);
+      const stops = JSON.parse(strip.dataset.stops), root = document.documentElement;
+      const send = (target, type, x, y) => target.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerType: 'mouse', bubbles: !/enter|leave/.test(type), cancelable: true }));
+      const thing = at => {
+        const el = at === 'me' ? q('.me .head') : at === 'contact' ? q('.bar a.chip--ink') : q(`.files .item[href="/work/${at}/"], .files .item[data-folder="${at}"]`);
+        return el && el.getClientRects().length ? el : q('.me .head');           // what cannot be seen (the bar's button, folded away) is said at the head
+      };
+      let run = null;                                        // the tour that is playing, if any
+      const place = () => { hand.style.translate = `${run.x.toFixed(1)}px ${run.y.toFixed(1)}px`; };
+      const leave = () => {                                  // the pointer leaves what it was on: its card goes, its folder closes
+        const was = run.on; run.on = null;
+        if (!was) return;
+        was.classList.remove('is-toured');
+        if (was.dataset.peekTitle) send(was, 'pointerleave', run.x, run.y);
+        if (was.dataset.folder) shutFolders();
+      };
+      const end = () => {
+        if (!run) return;
+        cancelAnimationFrame(run.raf); leave(); run = null;
+        page.classList.remove('is-touring'); strip.classList.remove('is-on', 'is-paused'); hand.classList.remove('is-on');
+        pause.setAttribute('aria-label', 'Pause');
+        bars.forEach(bar => { bar.style.scale = ''; });
+        setTimeout(() => { if (!run) strip.hidden = true; }, 300);
+        if (strip.contains(document.activeElement)) tourGo.focus({ preventScroll: true });
+      };
+      /* both wait for the pointer and answer false when the tour ended meanwhile */
+      const glide = (x, y, ms) => new Promise(done => {
+        const me = run, x0 = me.x, y0 = me.y, t0 = performance.now();
+        const step = now => {
+          if (run !== me) { done(false); return; }
+          const p = calm ? 1 : Math.min(1, (now - t0) / ms), at = inOut(p);
+          me.x = x0 + (x - x0) * at; me.y = y0 + (y - y0) * at - Math.sin(Math.PI * p) * 26;      // a slight arc, as a hand makes
+          place(); send(root, 'pointermove', me.x, me.y);
+          if (p < 1) me.raf = requestAnimationFrame(step); else done(true);
+        };
+        me.raf = requestAnimationFrame(step);
+      });
+      const hold = (ms, bar) => new Promise(done => {         // Pause freezes the count, Next ends it early
+        const me = run;
+        let spent = 0, before = performance.now();
+        const step = now => {
+          if (run !== me) { done(false); return; }
+          if (!me.paused) spent += now - before;
+          before = now;
+          bar.style.scale = `${Math.min(1, spent / ms).toFixed(3)} 1`;
+          send(root, 'pointermove', me.x, me.y);             // the head keeps looking this way
+          if (spent < ms && !me.skips) { me.raf = requestAnimationFrame(step); return; }
+          if (me.skips) me.skips--;
+          bar.style.scale = '1 1'; done(true);
+        };
+        me.raf = requestAnimationFrame(step);
+      });
+      const start = async () => {
+        if (run) return;
+        const head = q('.me .head').getBoundingClientRect();
+        const me = run = { x: head.left + head.width / 2, y: head.bottom + 24, on: null, paused: false, skips: 0, raf: 0 };
+        shutFolders(); unpick();
+        strip.hidden = false; page.classList.add('is-touring'); place();
+        requestAnimationFrame(() => { if (run === me) { strip.classList.add('is-on'); hand.classList.add('is-on'); } });
+        pause.focus({ preventScroll: true });
+        for (let n = 0; n < stops.length; n++) {
+          const target = thing(stops[n].at), beside = target.matches('.head'), tile = (one('.item__tile', target) || target).getBoundingClientRect();
+          leave();
+          said.textContent = stops[n].say;
+          if (!await glide(beside ? tile.right + 8 : tile.left + tile.width * .62, beside ? tile.bottom - 46 : tile.top + tile.height * .6, beside ? 700 : 950)) return;     // beside the head, not on its face
+          me.on = target; target.classList.add('is-toured');
+          hand.classList.add('is-down'); setTimeout(() => hand.classList.remove('is-down'), 180);
+          if (target.dataset.peekTitle) send(target, 'pointerenter', me.x, me.y);                                                     // the site shows its own preview card
+          else if (target.dataset.folder) target.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true }));      // and opens its own folder window
+          else if (!beside) send(root, 'pointerdown', me.x, me.y);                                                                    // elsewhere, one ring in the dust
+          if (!await hold(mid(3400 + stops[n].say.length * 40, 5000, 10000), bars[n])) return;                                        // long enough to read the line
+        }
+        end();
+      };
+      on(tourGo, 'click', start);
+      on(strip, 'click', e => {
+        const what = e.target.closest('[data-tour-do]');
+        if (!what || !run) return;
+        if (what.dataset.tourDo === 'next') run.skips++;
+        else if (what.dataset.tourDo === 'end') end();
+        else { run.paused = !run.paused; strip.classList.toggle('is-paused', run.paused); what.setAttribute('aria-label', run.paused ? 'Play' : 'Pause'); }
+      });
+      on(window, 'keydown', e => {
+        if (!run || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === 'Escape') end(); else if (e.key === 'ArrowRight') run.skips++; else return;
+        e.preventDefault();
+      }, { capture: true });
+      on(window, 'resize', end);
+      atEnd(end);
     }
 
     /* ---------- about: the head stays in the middle; the text, the lines and the tool box make room as they pass it ---------- */
@@ -757,7 +1017,7 @@
     /* ---------- a project: the window pins under the bar and the page scroll moves what is inside it ---------- */
     const inside = q('.win__body');
     if (inside) {
-      const track = q('.win-track'), win = q('.win'), tabs = qa('.win__tab'), url = q('.win__url'), address = one('span', url);
+      const track = q('.win-track'), win = q('.win'), tabs = qa('.win__tab[data-go]'), url = q('.win__url'), address = one('span', url);
       const parts = tabs.map(t => one('#' + t.dataset.go, page));
       let from = 0, travel = 0;
       const pick = n => {
@@ -765,6 +1025,7 @@
         address.textContent = n ? `${url.dataset.base}#${parts[n].dataset.key}` : url.dataset.base;
       };
       const follow = () => {
+        if (win.classList.contains('is-live')) return;                 // the project itself is in the window: there is no sheet to move
         inside.scrollTop = mid(page.scrollTop - from, 0, travel);
         const line = inside.scrollTop + inside.clientHeight * .35;
         let n = 0; parts.forEach((part, i) => { if (part.offsetTop <= line) n = i; });
@@ -798,6 +1059,52 @@
       on(grow, 'click', () => { const wide = !page.classList.contains('is-wide'); set(false, wide); if (wide) scroll.to(Math.max(from, page.scrollTop), 700); });
       on(document, 'keydown', e => { if (e.key === 'Escape' && page.classList.contains('is-wide')) { set(false, false); grow.focus({ preventScroll: true }); } });
       tabs.forEach(t => on(t, 'click', () => { if (win.classList.contains('is-rolled')) set(false, page.classList.contains('is-wide')); }, { capture: true }));     // a tab opens a rolled window first
+
+      /* a fourth tab, Live: the project itself runs in this window, at the size of a desk or of a phone.
+         Without this script the tab is a plain link to the project. Nothing is loaded before it is pressed,
+         and the project is unloaded on the way out, so a film never goes on playing unseen */
+      const liveTab = q('.win__tab--live');
+      if (liveTab) {
+        const stage = q('.win__live'), screen = one('.win__screen', stage), tools = q('.win__tools'), sizes = all('[data-size]', tools);
+        const there = liveTab.href, plain = there.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        let grew = false;
+        const live = yes => {
+          if (yes === win.classList.contains('is-live')) return;
+          win.classList.toggle('is-live', yes); stage.hidden = tools.hidden = !yes;
+          liveTab.classList.toggle('is-on', yes);
+          if (yes) {
+            tabs.forEach(t => { t.classList.remove('is-on'); t.removeAttribute('aria-current'); });
+            liveTab.setAttribute('aria-current', 'true');
+            address.textContent = plain;
+            screen.replaceChildren(Object.assign(document.createElement('iframe'), { src: there, title: `${q('.case-head h1').textContent}, running`, allow: 'autoplay; fullscreen' }));
+            grew = !page.classList.contains('is-wide');
+            set(false, true);                                            // the whole frame, as the green light gives
+            scroll.to(Math.max(from, page.scrollTop), 700);
+          } else {
+            liveTab.removeAttribute('aria-current');
+            screen.replaceChildren();
+            if (grew) set(false, false); else measure();                 // back to the size it had; measuring picks the tab and the address again
+            grew = false;
+          }
+        };
+        qa('[data-live]').forEach(door => on(door, 'click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // a new tab was asked for: the link does that
+          e.preventDefault(); live(true);
+        }));
+        tabs.forEach(t => on(t, 'click', () => live(false), { capture: true }));
+        on(roll, 'click', () => live(false), { capture: true });
+        on(grow, 'click', () => { grew = false; }, { capture: true });    // the visitor chose a size: it stays
+        on(tools, 'click', e => {
+          const size = e.target.closest('[data-size]');
+          if (!size) return;
+          sizes.forEach(button => button.setAttribute('aria-pressed', String(button === size)));
+          stage.classList.toggle('is-phone', size.dataset.size === 'phone');
+        });
+        on(document, 'keydown', e => {
+          if (e.key !== 'Escape' || !win.classList.contains('is-live')) return;
+          e.stopImmediatePropagation(); live(false); liveTab.focus({ preventScroll: true });
+        }, { capture: true });
+      }
     }
 
     /* ---------- contact: the message is written here and handed to the visitor's own mail app ---------- */

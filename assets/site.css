@@ -437,6 +437,102 @@ dialog summary { margin-top: 14px; font-size: 14px; color: var(--sea); cursor: p
 dialog form { margin-top: 24px; }
 dialog .chip--ink { padding: 0 16px; }
 
+/* ---------- a project's Live tab: the project itself, running in the window ---------- */
+.win__tab--live { flex: 0 1 130px; }
+.win__dot { flex: none; width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; background: #12b76a; box-shadow: 0 0 0 3px rgba(18, 183, 106, .2); }
+.win__tools { flex: none; display: flex; align-items: center; gap: 2px; }
+.win__tools[hidden] { display: none; }
+.win__tools :is(button, a) { display: grid; place-items: center; width: 30px; height: 28px; border-radius: 7px; color: #5f6368; cursor: pointer; transition: background-color .15s, color .15s; }
+.win__tools :is(button, a):hover { background: #f1f3f5; color: var(--ink); }
+.win__tools [aria-pressed=true] { background: #e3e6ec; color: var(--ink); }
+.win__tools svg { width: 17px; height: 17px; }
+.win__tools a { margin-left: 6px; }
+.win.is-live .win__body { display: none; }
+.win__live { flex: 1; min-height: 0; display: grid; place-items: center; background: #eef0f4; }
+.win__live[hidden] { display: none; }
+.win__screen { width: 100%; height: 100%; overflow: hidden; background: #fff; transition: width .45s var(--out), height .45s var(--out), border-radius .45s var(--out); }
+.win__screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+.win__live.is-phone .win__screen { width: 390px; height: min(780px, calc(100% - 40px)); border-radius: 40px; box-shadow: 0 0 0 9px var(--night), 0 30px 60px -24px rgba(var(--shade), .6); }
+.chip--pick { display: none; }                       /* Try it here: it needs the script */
+.js .case-head .chip--pick { display: inline-flex; height: 30px; padding: 0 11px; border-radius: 7px; background: var(--pick); color: #fff; font-size: 13px; cursor: pointer; transition: background-color .2s; }
+.js .case-head .chip--pick:hover { background: #0f52bb; }
+
+/* ---------- home: the one-minute tour. Its button, the caption under the desk, the pointer that moves by itself ---------- */
+.tour-go { display: none; }                          /* it needs the script */
+.js .tour-go { position: absolute; left: 50%; top: 100%; display: inline-flex; gap: 6px; height: 34px; margin-top: 20px; padding: 0 13px 0 10px; translate: -50% 0; font-size: 13px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s, background-color .2s; }
+.js .tour-go.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.js .is-touring .tour-go { opacity: 0; visibility: hidden; transition-delay: 0s, .5s, 0s; }
+.tour-go svg { width: 13px; height: 13px; }
+.is-touring .files .item:not(.is-toured, .is-away, .is-tucked) { opacity: .4; }         /* what the pointer is not on steps back */
+.me__line { transition: opacity .3s; }
+.is-touring .me__line { opacity: .5; }
+.tour { position: absolute; left: 50%; bottom: 10px; z-index: 9; width: min(680px, calc(100% - 32px)); overflow: hidden; border-radius: 16px; background: rgba(22, 24, 29, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; box-shadow: 0 22px 44px -18px rgba(var(--shade), .7); font-size: 16px; line-height: 1.3; opacity: 0; translate: -50% 14px; transition: opacity .25s, translate .35s var(--out); }
+.tour.is-on { opacity: 1; translate: -50% 0; }
+.tour__bars { display: flex; gap: 4px; padding: 10px 12px 0; }
+.tour__bars i { flex: 1; height: 3px; overflow: hidden; border-radius: 2px; background: rgba(255, 255, 255, .22); }
+.tour__bars b { display: block; height: 100%; background: #fff; scale: 0 1; transform-origin: left; }
+.tour__row { display: flex; align-items: center; gap: 6px; min-height: 72px; padding: 8px 10px 10px; }
+.tour p { flex: 1; padding: 0 8px; text-wrap: pretty; }
+.tour__btn { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; color: #fff; transition: background-color .2s; }
+.tour__btn:hover { background: rgba(255, 255, 255, .14); }
+.tour__btn svg { width: 16px; height: 16px; fill: currentColor; }
+.tour__b, .tour.is-paused .tour__a { display: none; }
+.tour.is-paused .tour__b { display: block; }
+.tour :focus-visible { outline-color: #fff; }
+.tour__hand { position: fixed; left: 0; top: 0; z-index: 60; width: 26px; height: 26px; margin: -3px 0 0 -5px; pointer-events: none; opacity: 0; filter: drop-shadow(0 3px 5px rgba(11, 13, 18, .3)); transition: opacity .25s; }
+.tour__hand.is-on { opacity: 1; }
+.tour__hand svg { transform-origin: 20% 12%; transition: scale .12s; }
+.tour__hand.is-down svg { scale: .82; }
+
+/* ==========================================================================
+   Search: a button in the bar, and one window over every page
+   ========================================================================== */
+.chip--find, .menu__find { display: none; }          /* both need the script */
+.js .chip--find { display: inline-flex; cursor: pointer; }
+.chip--find svg { flex: none; width: 15px; height: 15px; }
+.chip--find:hover { background: var(--mist); }
+.chip--find kbd, .find kbd { padding: 3px 5px; border-radius: 4px; background: var(--mist); font: inherit; font-size: 11px; line-height: 1; color: var(--ink-2); }
+.chip--find:hover kbd, .bar.is-glass .chip--find kbd { background: rgba(255, 255, 255, .7); }
+.menu__find { place-items: center; width: 44px; height: 40px; margin-left: auto; border-radius: 5px; }
+.menu__find:hover { background: var(--mist); }
+.menu__find svg { width: 18px; height: 18px; }
+
+dialog.find { width: min(720px, calc(100vw - 40px)); margin-top: 15vh; padding: 0; overflow: hidden; border-radius: 16px; box-shadow: 0 30px 80px -20px rgba(var(--shade), .6), 0 0 0 .5px rgba(var(--shade), .14); font-size: 15px; line-height: 1.2; }
+dialog.find::backdrop { background: rgba(22, 40, 70, .16); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
+dialog.find[open] { animation: find-in .22s var(--out); }
+@keyframes find-in { from { opacity: 0; scale: .97; translate: 0 -8px; } }
+.find__top { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 16px 0 18px; border-bottom: .5px solid rgba(11, 13, 18, .12); }
+.find__top > svg { flex: none; width: 19px; height: 19px; color: var(--ink-2); }
+.find__top input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: 20px; letter-spacing: -.02em; color: var(--ink); }
+.find__top input::placeholder { color: var(--ink-3); }
+.find__tool { flex: none; padding: 6px 9px; border-radius: 7px; background: var(--pick); color: #fff; font-size: 13px; line-height: 1; }
+.find__mid { display: grid; grid-template-columns: minmax(0, 1fr) 262px; height: min(400px, 52vh); }
+.find__list { overflow: hidden auto; padding: 8px; list-style: none; overscroll-behavior: contain; }
+.find__list li { margin: 0; font-size: 15px; line-height: 1.2; }
+.find__list .find__head { padding: 10px 10px 5px; font-size: 12px; color: var(--ink-2); }
+.find__list .find__none { padding: 26px 14px; line-height: 1.35; color: var(--ink-2); }
+.find__list [role=option] { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 8px; cursor: default; }
+.find__list [role=option] > img, .find__mark { flex: none; width: 24px; height: 24px; border-radius: 22%; }
+.find__mark { display: grid; place-items: center; background: var(--mist); color: var(--ink-2); font-size: 10px; letter-spacing: -.02em; }
+.find__mark svg { width: 16px; height: 16px; }
+.find__mark .folder { width: 18px; height: 15px; margin: 0; filter: none; }
+.find__name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.find__list small { flex: none; font-size: 12px; color: var(--ink-2); }
+.find__list [aria-selected=true] { background: var(--pick); color: #fff; }            /* the same blue as a picked icon on the desk */
+.find__list [aria-selected=true] small { color: rgba(255, 255, 255, .78); }
+.find__side { overflow: hidden auto; padding: 16px; border-left: .5px solid rgba(11, 13, 18, .1); background: #f5f6f8; }
+.find__shot { width: 100%; aspect-ratio: 16 / 10; margin-bottom: 12px; object-fit: cover; border-radius: 8px; background: #e6edf7; }
+.find__side h3 { margin: 0; font-size: 16px; color: var(--ink); }
+.find__side p { margin-top: 8px; font-size: 13px; line-height: 1.35; color: rgba(11, 13, 18, .7); }
+.find__side .find__meta { margin-top: 3px; font-size: 12px; color: var(--ink-2); }
+.find__tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.find__tags span { padding: 4px 6px; border-radius: 5px; background: #fff; font-size: 11px; line-height: 1; color: var(--ink); }
+.find__icons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.find__icons > * { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; }
+.find .find__foot { display: flex; align-items: center; gap: 18px; height: 38px; margin: 0; padding: 0 16px; border-top: .5px solid rgba(11, 13, 18, .1); font-size: 12px; line-height: 1; color: var(--ink-2); }
+.find__foot kbd { margin-right: 4px; }
+.find__said { margin-left: auto; color: var(--pick); }
+
 /* ==========================================================================
    Smaller screens
    ========================================================================== */
@@ -546,6 +642,16 @@ dialog .chip--ink { padding: 0 16px; }
 
   .reach .lede { margin-top: 104px; }
   .chat { width: 348px; margin: 52px auto 100px; }
+
+  .win__tools [data-size] { display: none; }       /* the window is already as wide as a phone */
+  .js .case-head .chip--pick { height: 38px; }
+  .js .tour-go { display: none; }                  /* on a phone the icons fill the sky: no room for the caption, so no tour */
+  .js .menu__find { display: grid; }               /* the chips are away here, so the Search button stands in the menu bar */
+  .js .menu__find + .menu__toggle { margin-left: 0; }
+  dialog.find { width: calc(100vw - 28px); margin-top: 74px; }
+  .find__top input { font-size: 17px; }
+  .find__mid { grid-template-columns: minmax(0, 1fr); height: min(430px, 58dvh); }
+  .find__side, .find .find__foot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
