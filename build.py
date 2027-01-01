@@ -45,6 +45,22 @@ UP = (
     'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 )
 LIGHTS = '<span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span>'
+PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>'
+TOUR = """<div class="tour" role="region" aria-label="Tour of this page" data-stops="{stops}" hidden>
+<div class="tour__bars">{bars}</div>
+<div class="tour__row">
+<button class="tour__btn" type="button" data-tour-do="pause" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="tour__a" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="tour__b" d="M4 2.5v11l9-5.5z"/></svg></button>
+<p aria-live="polite"></p>
+<button class="tour__btn" type="button" data-tour-do="next" aria-label="Next stop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11l7-5.5zM11 3h2v10h-2z"/></svg></button>
+<button class="tour__btn" type="button" data-tour-do="end" aria-label="End the tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+</div>
+</div>
+<div class="tour__hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v15.5l4.2-3.700 2.600 6 2.700-1.200-2.600-5.900H18z" fill="#0b0d12" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+"""
+GLASS = (
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" '
+    'stroke-width="1.6"/><path d="m10.6 10.6 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+)
 
 # The eyes are drawn over the head picture (assets/face.webp has none), so they can follow the pointer and blink.
 # Numbers are pixels of the original 1048 px avatar; tools/make_face.py removes the eyes from the same picture.
@@ -211,10 +227,12 @@ def bar(site, key):
     return f"""<header class="bar">
 <nav class="menu" aria-label="Main">
 <a class="menu__brand" href="/" aria-label="{e(me['name'])}, home">{e(first_name(me).lower())}<i aria-hidden="true"></i></a>
+<button class="menu__find" type="button" data-find aria-label="Search" aria-haspopup="dialog">{GLASS}</button>
 <button class="menu__toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 <div class="menu__links">{links}</div>
 </nav>
 <div class="chips">
+<button class="chip chip--find" type="button" data-find aria-haspopup="dialog">{GLASS}Search<kbd data-mod>⌘K</kbd></button>
 <span class="chip chip--clock" data-clock="{e(me['zone'])}" aria-label="Local time in {e(me['place'])}"></span>
 {status_chip(me)}
 {mail_chip(me)}
@@ -226,7 +244,8 @@ def bar(site, key):
 PRIVACY = (
     "This site sets no cookies, keeps nothing on your device and runs no analytics. Its host, GitHub Pages, "
     "logs visitor IP addresses for security. The contact page writes your message into your own mail app: "
-    "the page itself sends nothing."
+    "the page itself sends nothing. A project's Live tab loads that project inside this site: some projects "
+    "then keep their own data on your device, as they do when opened on their own."
 )
 
 
@@ -267,6 +286,16 @@ def notes_dialog(site):
 """
 
 
+def find_dialog(site):
+    """The search window. It stays shut without the script, which fills it from site.json on its first use."""
+    return f"""<dialog id="find" class="find" aria-label="Search this site" data-src="/site.json?v={site['version']}">
+<div class="find__top">{GLASS}<span class="find__tool" hidden></span><input type="text" role="combobox" aria-expanded="true" aria-controls="find-list" aria-autocomplete="list" aria-label="Search projects, tools and pages" placeholder="Search projects, tools and pages" autocomplete="off" spellcheck="false" autofocus><kbd>esc</kbd></div>
+<div class="find__mid"><ul class="find__list" id="find-list" role="listbox" aria-label="Results"></ul><div class="find__side" aria-hidden="true"></div></div>
+<p class="find__foot"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>↵</kbd>open</span><span><kbd data-mod>⌘</kbd><kbd>↵</kbd>open it live</span><span class="find__said" role="status"></span></p>
+</dialog>
+"""
+
+
 def shell(site, key, title, desc, path, image, body):
     return (
         top(site, title, desc, path, image)
@@ -276,6 +305,7 @@ def shell(site, key, title, desc, path, image, body):
         + foot(site)
         + "</div>\n</div>\n"
         + notes_dialog(site)
+        + find_dialog(site)
         + f'<template id="folder-art">{FOLDER}</template>\n'          # what a closed window turns into
         + f'<script src="/assets/site.js?v={site["version"]}" defer></script>\n</body>\n</html>\n'
     )
@@ -338,10 +368,11 @@ def home(site):
 <div class="say" aria-live="polite"><p class="say__box"><span class="say__text" data-done="{e(me['greeting'])}">{e(me['greeting'])}</span></p><svg class="say__tail" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 0h18l-7.8 10.6a1.5 1.5 0 0 1-2.4 0Z"/></svg></div>
 {face(me)}
 <div class="me__line-wrap"><p class="me__line">Hello, my name is {e(first_name(me))}.<span class="brk-m"></span> I am a<br> {e(role)}<span class="brk-m"></span> based in {e(me['place'])}.</p></div>
+<button class="chip chip--ink tour-go" type="button" data-tour>{PLAY}One-minute tour</button>
 </div>
 </div>
 {windows}</div>
-</main>
+{TOUR.format(stops=e(json.dumps(site["tour"], ensure_ascii=False, separators=(",", ":"))), bars="<i><b></b></i>" * len(site["tour"]))}</main>
 """
     return shell(site, "home", f"{me['name']}, {role}", me["intro"], "/", pic(ps[0])["file"], body)
 
@@ -468,6 +499,23 @@ def project(site, i):
     sections = "".join(f'<section id="s-{key}" data-key="{key}">\n{html}\n</section>\n' for key, _, html in parts)
     address = f"{BASE.removeprefix('https://')}/work/{p['slug']}"
 
+    # A project that runs on this site gets a fourth tab, Live. As written here it is a plain link to the project.
+    # The script turns it into the project itself, running inside the window. Another site may refuse to be framed,
+    # so a project that runs elsewhere keeps its three tabs.
+    live = live_links(p)[:1]
+    try_it = tools = stage = ""
+    if live:
+        there = e(live[0]["url"])
+        tabs += f'<a class="win__tab win__tab--live" href="{there}" target="_blank" rel="noopener" data-live><i class="win__dot" aria-hidden="true"></i><span>Live</span></a>'
+        try_it = '<button class="chip chip--pick" type="button" data-live>Try it here</button>'
+        tools = (
+            '<span class="win__tools" hidden>'
+            '<button type="button" data-size="desk" aria-pressed="true" aria-label="Desktop size"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3" width="14" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 15.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>'
+            '<button type="button" data-size="phone" aria-pressed="false" aria-label="Phone size"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="5.5" y="2" width="7" height="14" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>'
+            f'<a href="{there}" target="_blank" rel="noopener" aria-label="Open it in a new tab: {e(p["title"])}">{ARROW}</a></span>'
+        )
+        stage = '<div class="win__live" hidden><div class="win__screen"></div></div>\n'
+
     links = "".join(
         f'<a class="chip chip--ink" href="{e(l["url"])}" target="_blank" rel="noopener">{flip(l["label"])}{ARROW}</a>'
         for l in p.get("links", [])
@@ -482,16 +530,16 @@ def project(site, i):
     body = f"""<main id="main" tabindex="-1">
 <div class="case-head">
 <h1>{e(p['title'])}</h1>
-<div class="case-head__row">{place}<span class="chip chip--quiet">{e(p['kind'])}</span>{links}</div>
+<div class="case-head__row">{place}<span class="chip chip--quiet">{e(p['kind'])}</span>{try_it}{links}</div>
 </div>
 <div class="win-track"><div class="win">
 <div class="win__top">
 <nav class="win__tabs" aria-label="Parts of this page">{LIGHTS}{tabs}</nav>
-<div class="win__addr"><span class="win__arrows" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M8.5 2.5 4 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 14 14"><path d="M5.5 2.5 10 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg></span><span class="win__url" data-base="{e(address)}"><svg viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="5" width="8" height="6.4" rx="1.6" fill="currentColor"/><path d="M2.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>{e(address)}</span></span></div>
+<div class="win__addr"><span class="win__arrows" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M8.5 2.5 4 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 14 14"><path d="M5.5 2.5 10 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg></span><span class="win__url" data-base="{e(address)}"><svg viewBox="0 0 10 12" aria-hidden="true"><rect x="1" y="5" width="8" height="6.4" rx="1.6" fill="currentColor"/><path d="M2.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>{e(address)}</span></span>{tools}</div>
 </div>
 <div class="win__body"><div class="sheet">
 {sections}</div></div>
-</div></div>
+{stage}</div></div>
 <section class="more" aria-label="{e(more_title)}">
 <div class="more__bar">{LIGHTS}{e(more_title)}</div>
 <div class="more__in">
@@ -615,6 +663,17 @@ def check(site):
                 bad.append(f"home layout {key}{n}: needs {HOME_ICONS} icons that do not overlap")
     if not pic(site["projects"][0]):
         bad.append("the first project needs a picture: it is the share image")
+    # the tour: every stop is the head ("me"), the contact button ("contact"), or something that stands on the home page
+    desk = [t.get("slug", t.get("id")) for t in desk_items(site)]
+    for stop in site["tour"]:
+        if not stop.get("say"):
+            bad.append(f"tour: the stop at {stop['at']} has nothing to say")
+        if stop["at"] in ("me", "contact"):
+            continue
+        if stop["at"] not in desk:
+            bad.append(f"tour: nothing on the home page is called {stop['at']}")
+        elif any(boxes[desk.index(stop["at"])][1] > 60 for boxes in LAYOUTS["d"] if len(boxes) == HOME_ICONS):
+            bad.append(f"tour: {stop['at']} stands in the bottom row of a home layout, where the tour's caption would cover it")
     text = json.dumps(site, ensure_ascii=False)
     for pat in BANNED:
         hit = re.search(pat, text)

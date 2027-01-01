@@ -1,6 +1,15 @@
 {
-  "version": "2.15.0",
+  "version": "2.16.0",
   "notes": [
+    [
+      "2.16.0",
+      "2027-01-01",
+      [
+        "Search: the new Search button in the top bar, the / key or Command-K opens one box over the whole site. It finds the projects, the two series, my tools and the pages, and choosing a tool lists what was built with it.",
+        "Home: a one-minute tour. Press its button under the head and a pointer moves by itself across the desk, opens a preview card and both folders, and a line of text says what each thing is. On a phone there is no tour: the icons leave no room for the text.",
+        "A project that runs on this site has a fourth tab, Live. It loads the project itself inside the window, at desktop or phone size, to be used right there. 25 of the 27 projects have it."
+      ]
+    ],
     [
       "2.15.0",
       "2026-12-31",
@@ -234,6 +243,32 @@
       "Laravel"
     ]
   },
+  "tour": [
+    {
+      "at": "me",
+      "say": "I'm Ibrahim, a senior software engineer in Lebanon. By day I build payment systems: a card clearing engine, and merchant settlement and payout."
+    },
+    {
+      "at": "kalyx",
+      "say": "Outside work I build websites. This one is for Kalyx, a consulting firm, in English and Arabic."
+    },
+    {
+      "at": "directors",
+      "say": "Five scroll films, one for each director. Every one of their films has its own scene."
+    },
+    {
+      "at": "imams",
+      "say": "Thirteen more, in Arabic first: the lives of the Prophet and the Imams, each with an English version."
+    },
+    {
+      "at": "month-plan",
+      "say": "And apps I use myself. This one is an Arabic daily planner, on the web and as a phone app."
+    },
+    {
+      "at": "contact",
+      "say": "That was the minute. Write to me here, or keep looking around."
+    }
+  ],
   "series": [
     {
       "id": "directors",

@@ -10,16 +10,16 @@ Plain HTML, CSS and JavaScript, no framework and no library. One Python script w
 
 | File | What it holds |
 |:--|:--|
-| `site.json` | All the words: about me, the projects, the version and its release notes |
+| `site.json` | All the words: about me, the tour, the projects, the version and its release notes |
 | `build.py` | Writes every page from `site.json`: home, `about/`, `work/`, `work/<slug>/`, `contact/` and `404.html` |
 | `assets/site.css` | The look |
-| `assets/site.js` | The motion: the sky dust, the head, the icons, the sliding pages, the scrolling window |
+| `assets/site.js` | The motion: the sky dust, the head, the icons, the sliding pages, the scrolling window. Also the search, the tour and the Live tab |
 | `assets/face.webp` | My avatar without its eyes. The eyes are drawn by `build.py`, so they can follow the pointer and blink |
 | `assets/sky.webp` | The sky behind every page |
 | `assets/shots/` | Project screenshots |
 | `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png` | The tab icon: my avatar's head with a thin pale edge, and the same on sky blue for a phone's home screen |
 | `assets/icons/` | One drawn icon for each project, written by `tools/make_icons.py` |
-| `tools/` | The scripts that made `face.webp`, `sky.webp`, the tab icons and the project icons |
+| `tools/` | The scripts that made `face.webp`, `sky.webp`, the tab icons and the project icons, and `check_site.py`, which tries the site in a hidden browser |
 
 Every page works without JavaScript. With it, links inside the site load in place, so pages slide and the head travels between them.
 
@@ -44,6 +44,23 @@ The home page shows exactly eight things: the projects marked `"home": true` and
 ## Series
 
 A series is a set of projects shown together: a window on the Work page, a folder on the home page, and a line such as "Directors · 2 of 5" on each of its pages. `series` in `site.json` lists them. A project joins one with `"series": "<id>"` and `"series_name"`, its short name inside the window. Its place is its order in `projects`. A project in a series is not marked `"home"`: its folder stands on the home page instead.
+
+## Search, the tour and the Live tab
+
+All three need JavaScript. Without it their buttons are not shown, and the Live tab is a plain link to the project.
+
+- **Search** reads `site.json` the first time it opens, so a new project can be found as soon as it is added. It needs nothing else.
+- **The tour** says the lines of `tour` in `site.json`, in order. Each stop has `at` and `say`. `at` is `"me"` (the head), `"contact"` (the button in the top bar), the slug of a project marked `"home"`, or the id of a series. A stop cannot be one of the two icons in the bottom row of the home page: the caption stands there. `build.py --check` refuses both mistakes. There is no tour on a phone.
+- **The Live tab** is written for every project whose first link is on this site. A project that runs elsewhere keeps three tabs, because another site may refuse to be shown inside a frame.
+
+## Check it
+
+```
+python3 build.py --check        # the content and the pages on disk
+python3 tools/check_site.py     # search, the tour and the Live tab, in a hidden Chrome (about two minutes)
+```
+
+`check_site.py` serves the folder itself and needs Google Chrome. Add `search`, `tour`, `live` or `rules` to run one group.
 
 ## Remake the pictures
 
